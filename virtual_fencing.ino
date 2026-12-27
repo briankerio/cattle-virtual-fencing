@@ -397,6 +397,8 @@ void loadSettings() {
 // WIFI
 // ─────────────────────────────────────────
 void connectWiFi() {
+  WiFi.persistent(false);
+  WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.print("[WiFi] Connecting");
   int t = 0;
