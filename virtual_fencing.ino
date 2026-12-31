@@ -3,6 +3,7 @@
 #include <addons/RTDBHelper.h>
 #include <TinyGPSPlus.h>
 #include <HardwareSerial.h>
+#include <esp_system.h>
 
 // ─────────────────────────────────────────
 // CONFIG
@@ -141,6 +142,10 @@ void setup() {
   Serial.println("\n============================");
   Serial.println("  VirtualFence Starting");
   Serial.println("============================");
+
+  esp_reset_reason_t reason = esp_reset_reason();
+  Serial.printf("[SYS] Reset reason: %d%s\n", (int)reason,
+                reason == ESP_RST_BROWNOUT ? " (brownout — check the power supply)" : "");
 
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(MOTOR_PIN,  OUTPUT);
