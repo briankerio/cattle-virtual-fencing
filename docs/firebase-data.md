@@ -37,6 +37,7 @@ The firmware uses three paths in the Realtime Database.
 | `name`, `tag` | string | Written once, when the record is created |
 | `latitude`, `longitude` | number | Updated only while there is a GPS fix |
 | `speed` | number | km/h |
+| `fenceDistance` | number | Metres to the nearest fence edge, inside or outside. Updated only with a GPS fix and a loaded fence. |
 | `activity` | string | `Running`, `Moving`, `Grazing` or `Searching GPS...`, based on speed |
 | `status` | string | `safe`, `near` or `breach` |
 | `buzzer` | boolean | `true` while the cow is near or outside the fence |
