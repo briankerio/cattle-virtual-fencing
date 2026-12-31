@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+* WiFi signal strength in dBm and distance to the fence in the cow record
+
+### Changed
+
+* Startup no longer waits for Firebase when there is no WiFi
+* Battery readings are averaged
+* Settings are logged only when they change
+
+### Fixed
+
+* GPS data is no longer lost while WiFi connects
+* The breach count restarts when the GPS fix is lost
+* A new cow record uses the measured battery level when `BATTERY_PIN` is enabled
+
 ## 1.1.0
 
 ### Added
