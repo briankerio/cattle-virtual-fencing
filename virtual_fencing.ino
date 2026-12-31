@@ -44,6 +44,7 @@
 // TIMINGS
 // ─────────────────────────────────────────
 #define GPS_PUSH_MS      3000
+#define FENCE_CHECK_MS   1000
 #define SETTINGS_LOAD_MS 10000
 #define FENCE_REFRESH_MS 60000
 #define WIFI_RETRY_MS    30000
@@ -73,6 +74,7 @@ HardwareSerial gpsSerial(2);
 // STATE
 // ─────────────────────────────────────────
 unsigned long lastGPSPush      = 0;
+unsigned long lastFenceCheck   = 0;
 unsigned long lastSettingsLoad = 0;
 unsigned long lastFenceLoad    = 0;
 unsigned long lastWiFiRetry    = 0;
@@ -208,9 +210,13 @@ void loop() {
     loadFence();
   }
 
+  if (millis() - lastFenceCheck >= FENCE_CHECK_MS) {
+    lastFenceCheck = millis();
+    checkFence();
+  }
+
   if (millis() - lastGPSPush >= GPS_PUSH_MS) {
     lastGPSPush = millis();
-    checkFence();
     pushGPS();
   }
 
