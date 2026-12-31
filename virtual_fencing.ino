@@ -171,6 +171,14 @@ void setup() {
   pinMode(MOTOR_PIN,  OUTPUT);
   stopAll();
 
+  // Self-test: one short beep, then one short vibration
+  writeBuzzer(true);
+  delay(150);
+  writeBuzzer(false);
+  digitalWrite(MOTOR_PIN, HIGH);
+  delay(300);
+  digitalWrite(MOTOR_PIN, LOW);
+
   gpsSerial.setRxBufferSize(1024);  // must be set before begin()
   gpsSerial.begin(GPS_BAUD, SERIAL_8N1, GPS_RX_PIN, GPS_TX_PIN);
   Serial.println("[GPS] UART2 started");
