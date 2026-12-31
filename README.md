@@ -401,7 +401,7 @@ Design ideas taken from these collars:
 * WiFi-based monitoring requires an available internet connection.
 * Battery capacity limits operating time.
 * GPS may take time to obtain a position after startup.
-* The current prototype is designed primarily for a single monitored cow.
+* The current prototype is designed primarily for a single monitored cow. Several collars can share one fence: see [Using More Than One Collar](docs/multiple-collars.md).
 * The near-boundary warning is only as precise as the GPS fix, which is typically accurate to a few metres.
 * The battery level sent to Firebase is a fixed placeholder (85%) unless a voltage divider is fitted and `BATTERY_PIN` is enabled in the firmware.
 * Only the first zone in the database is used, with up to 20 points.
