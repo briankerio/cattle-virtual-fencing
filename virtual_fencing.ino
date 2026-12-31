@@ -38,6 +38,7 @@
 #define GPS_TX_PIN  27
 #define BUZZER_PIN  25
 #define MOTOR_PIN   32
+#define BUZZER_ACTIVE_LOW 0   // set to 1 if the buzzer sounds when it should be silent
 #define GPS_BAUD    9600
 
 // ─────────────────────────────────────────
@@ -124,6 +125,7 @@ bool   fenceLoaded     = false;
 // ─────────────────────────────────────────
 // FORWARD DECLARATIONS
 // ─────────────────────────────────────────
+void writeBuzzer(bool on);
 void stopAll();
 void connectWiFi();
 void signUpFirebase();
@@ -403,8 +405,12 @@ void loadFence() {
 // ─────────────────────────────────────────
 // BUZZER / MOTOR
 // ─────────────────────────────────────────
+void writeBuzzer(bool on) {
+  digitalWrite(BUZZER_PIN, on != (BUZZER_ACTIVE_LOW == 1) ? HIGH : LOW);
+}
+
 void stopAll() {
-  digitalWrite(BUZZER_PIN, LOW);
+  writeBuzzer(false);
   digitalWrite(MOTOR_PIN,  LOW);
   beepPhase  = false;
   motorPhase = false;
@@ -425,13 +431,13 @@ void runBeepPattern() {
   if (beepPhase) {
     if (now - beepTimer >= beepOnMs) {
       beepPhase = false;
-      digitalWrite(BUZZER_PIN, LOW);
+      writeBuzzer(false);
       beepTimer = now;
     }
   } else {
     if (now - beepTimer >= beepOffMs) {
       beepPhase = true;
-      digitalWrite(BUZZER_PIN, HIGH);
+      writeBuzzer(true);
       beepTimer = now;
     }
   }
@@ -442,7 +448,7 @@ void setCowNear() {
   cowOutside = false;
   cowNear    = true;
   beepPhase  = true;
-  digitalWrite(BUZZER_PIN, HIGH);
+  writeBuzzer(true);
   beepTimer  = millis();
   Serial.println("[NEAR] Buzzer beeping");
 }
@@ -454,7 +460,7 @@ void setCowBreached() {
   motorPhase = true;
   motorTimer = millis();
   beepPhase = true;
-  digitalWrite(BUZZER_PIN, HIGH);
+  writeBuzzer(true);
   beepTimer = millis();
   Serial.println("[BREACH] Motor ON + Buzzer beeping");
 }
