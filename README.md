@@ -53,7 +53,7 @@ The system detects the cow's position using GPS and compares it with the predefi
 | [secrets.example.h](secrets.example.h) | Template for WiFi and Firebase credentials |
 | [BillOfMaterials.xlsx](BillOfMaterials.xlsx) | Parts list |
 | [hardware/](hardware/) | Wiring diagram and connection notes |
-| [docs/](docs/) | Firebase data structure |
+| [docs/](docs/) | Firebase data structure, firmware settings and field test checklist |
 | [project-abstract.md](project-abstract.md) | Project abstract |
 
 ## System Architecture
@@ -290,6 +290,9 @@ Google Maps
 7. Check that the pin numbers at the top of the sketch match your wiring.
 8. Upload the code to the ESP32.
 9. Open Serial Monitor and verify GPS and WiFi status.
+10. Work through the [field test checklist](docs/field-test.md) before fitting the collar.
+
+See [Firmware Settings](docs/firmware-settings.md) for the options you can change.
 
 ### Web Application
 
