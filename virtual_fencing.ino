@@ -138,6 +138,7 @@ void signUpFirebase();
 void loadSettings();
 void loadFence();
 void saveFence();
+void restoreFence();
 void unloadFence();
 void initCow();
 void feedGPS();
@@ -191,6 +192,7 @@ void setup() {
   gpsSerial.begin(GPS_BAUD, SERIAL_8N1, GPS_RX_PIN, GPS_TX_PIN);
   Serial.println("[GPS] UART2 started");
 
+  restoreFence();
   connectWiFi();
 
   fbConfig.api_key               = API_KEY;
@@ -321,6 +323,19 @@ void saveFence() {
   prefs.putInt("count", fencePointCount);
   prefs.end();
   Serial.println("[Fence] Saved to flash");
+}
+
+void restoreFence() {
+  prefs.begin("fence", false);
+  int count = prefs.getInt("count", 0);
+  if (count >= 3 && count <= MAX_FENCE_POINTS &&
+      prefs.getBytes("lat", fenceLat, sizeof(fenceLat)) == sizeof(fenceLat) &&
+      prefs.getBytes("lng", fenceLng, sizeof(fenceLng)) == sizeof(fenceLng)) {
+    fencePointCount = count;
+    fenceLoaded     = true;
+    Serial.printf("[Fence] Restored %d points from flash\n", count);
+  }
+  prefs.end();
 }
 
 void unloadFence() {
