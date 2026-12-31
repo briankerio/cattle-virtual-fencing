@@ -52,6 +52,8 @@
 #define FB_TIMEOUT_MS    5000
 #define MAX_BEEP_GAP_S   60
 #define GPS_STALE_MS     5000
+#define MOTOR_ON_MS      5000
+#define MOTOR_OFF_MS     5000
 #define NEAR_HYSTERESIS_M 2.0   // extra distance before "near" clears
 #define BREACH_CONFIRM   3      // readings outside before alerting
 #define GPS_MIN_SATS     4
@@ -84,12 +86,14 @@ unsigned long lastFenceLoad    = 0;
 unsigned long lastWiFiRetry    = 0;
 unsigned long lastSignUp       = 0;
 unsigned long beepTimer        = 0;
+unsigned long motorTimer       = 0;
 
 bool   firebaseReady = false;
 bool   signedUp      = false;
 bool   cowOutside    = false;
 bool   cowNear       = false;
 bool   beepPhase     = false;
+bool   motorPhase    = false;
 bool   gpsFixed      = false;
 int    outsideCount  = 0;
 double lastLat       = 0;
@@ -130,6 +134,7 @@ void feedGPS();
 void checkFence();
 void pushGPS();
 void runBeepPattern();
+void runMotorPattern();
 void setCowNear();
 void setCowBreached();
 void setCowSafe();
@@ -229,6 +234,7 @@ void loop() {
   }
 
   runBeepPattern();
+  runMotorPattern();
 
   if (WiFi.status() != WL_CONNECTED &&
       millis() - lastWiFiRetry >= WIFI_RETRY_MS) {
@@ -400,7 +406,17 @@ void loadFence() {
 void stopAll() {
   digitalWrite(BUZZER_PIN, LOW);
   digitalWrite(MOTOR_PIN,  LOW);
-  beepPhase = false;
+  beepPhase  = false;
+  motorPhase = false;
+}
+
+void runMotorPattern() {
+  if (!cowOutside) return;
+  if (millis() - motorTimer >= (motorPhase ? MOTOR_ON_MS : MOTOR_OFF_MS)) {
+    motorPhase = !motorPhase;
+    digitalWrite(MOTOR_PIN, motorPhase ? HIGH : LOW);
+    motorTimer = millis();
+  }
 }
 
 void runBeepPattern() {
@@ -435,6 +451,8 @@ void setCowBreached() {
   cowOutside = true;
   cowNear    = false;
   digitalWrite(MOTOR_PIN,  HIGH);
+  motorPhase = true;
+  motorTimer = millis();
   beepPhase = true;
   digitalWrite(BUZZER_PIN, HIGH);
   beepTimer = millis();
