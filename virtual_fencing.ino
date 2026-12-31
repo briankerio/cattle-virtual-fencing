@@ -52,6 +52,8 @@
 #define FB_TIMEOUT_MS    5000
 #define MAX_BEEP_GAP_S   60
 #define GPS_STALE_MS     5000
+#define GPS_MIN_SATS     4
+#define GPS_MAX_HDOP     5.0
 
 // Speed thresholds for the activity label (km/h)
 #define RUNNING_KMPH     3.0
@@ -496,13 +498,22 @@ void feedGPS() {
   if (gps.location.age() > GPS_STALE_MS) gpsFixed = false;
 }
 
+// True when the fix is accurate enough for the fence check
+bool gpsAccurate() {
+  if (gps.satellites.isValid() && gps.satellites.value() < GPS_MIN_SATS) return false;
+  if (gps.hdop.isValid() && gps.hdop.hdop() > GPS_MAX_HDOP) return false;
+  return true;
+}
+
 // ─────────────────────────────────────────
 // FENCE CHECK + ALERTS (works offline)
 // ─────────────────────────────────────────
 void checkFence() {
   String newStatus = lastStatus.isEmpty() ? "safe" : lastStatus;
 
-  if (gpsFixed && fenceLoaded) {
+  if (gpsFixed && fenceLoaded && !gpsAccurate()) {
+    Serial.println("[GPS] Low-quality fix — keeping current status");
+  } else if (gpsFixed && fenceLoaded) {
     bool inside = isInsideFence(lastLat, lastLng);
     newStatus   = inside ? "safe" : "breach";
     Serial.printf("[GPS] %.6f, %.6f — %s fence\n",
