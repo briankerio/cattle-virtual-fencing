@@ -45,3 +45,18 @@ Motor + → Motor supply
 ```
 
 Connect a flyback diode across the motor, with its cathode (striped end) to Motor +.
+
+## Vibration Motor → MOSFET Module
+
+Use this instead of the 2N2222 circuit when a MOSFET driver module is fitted.
+
+| Module | Connects to |
+|---|---|
+| SIG | ESP32 motor pin (`MOTOR_PIN` in the firmware) |
+| GND (signal side) | ESP32 GND |
+| VIN | Motor supply + |
+| GND (power side) | Motor supply - |
+| V+ | Motor + |
+| V- | Motor - |
+
+Some of these modules use an IRF520, which does not switch on fully from a 3.3 V signal. That is usually enough for a small coin motor, but use a logic-level MOSFET for anything larger.
