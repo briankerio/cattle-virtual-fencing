@@ -37,8 +37,9 @@ The firmware uses three paths in the Realtime Database.
 | `latitude`, `longitude` | number | Updated only while there is a GPS fix |
 | `speed` | number | km/h |
 | `activity` | string | `Running`, `Moving`, `Grazing` or `Searching GPS...`, based on speed |
-| `status` | string | `safe` or `breach` |
-| `buzzer`, `motor` | boolean | `true` while the cow is outside the fence |
+| `status` | string | `safe`, `near` or `breach` |
+| `buzzer` | boolean | `true` while the cow is near or outside the fence |
+| `motor` | boolean | `true` while the cow is outside the fence |
 | `signal` | string | WiFi strength: `Strong`, `Medium` or `Weak` |
 | `firmware` | string | Firmware version of the collar |
 | `battery` | number | Fixed placeholder, not a measurement |

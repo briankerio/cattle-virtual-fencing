@@ -52,6 +52,7 @@
 #define FB_TIMEOUT_MS    5000
 #define MAX_BEEP_GAP_S   60
 #define GPS_STALE_MS     5000
+#define NEAR_HYSTERESIS_M 2.0   // extra distance before "near" clears
 #define BREACH_CONFIRM   3      // readings outside before alerting
 #define GPS_MIN_SATS     4
 #define GPS_MAX_HDOP     5.0
@@ -87,6 +88,7 @@ unsigned long beepTimer        = 0;
 bool   firebaseReady = false;
 bool   signedUp      = false;
 bool   cowOutside    = false;
+bool   cowNear       = false;
 bool   beepPhase     = false;
 bool   gpsFixed      = false;
 int    outsideCount  = 0;
@@ -97,6 +99,7 @@ String lastZoneKey   = "";
 
 unsigned long beepOnMs  = 500;
 unsigned long beepOffMs = 3000;
+double        nearMeters = 5.0;
 
 // ─────────────────────────────────────────
 // FIREBASE PATHS
@@ -127,6 +130,7 @@ void feedGPS();
 void checkFence();
 void pushGPS();
 void runBeepPattern();
+void setCowNear();
 void setCowBreached();
 void setCowSafe();
 
@@ -400,7 +404,7 @@ void stopAll() {
 }
 
 void runBeepPattern() {
-  if (!cowOutside) return;
+  if (!cowOutside && !cowNear) return;
   unsigned long now = millis();
   if (beepPhase) {
     if (now - beepTimer >= beepOnMs) {
@@ -417,8 +421,19 @@ void runBeepPattern() {
   }
 }
 
+void setCowNear() {
+  stopAll();
+  cowOutside = false;
+  cowNear    = true;
+  beepPhase  = true;
+  digitalWrite(BUZZER_PIN, HIGH);
+  beepTimer  = millis();
+  Serial.println("[NEAR] Buzzer beeping");
+}
+
 void setCowBreached() {
   cowOutside = true;
+  cowNear    = false;
   digitalWrite(MOTOR_PIN,  HIGH);
   beepPhase = true;
   digitalWrite(BUZZER_PIN, HIGH);
@@ -428,6 +443,7 @@ void setCowBreached() {
 
 void setCowSafe() {
   cowOutside = false;
+  cowNear    = false;
   stopAll();
   Serial.println("[SAFE] Motor OFF + Buzzer OFF");
 }
@@ -547,7 +563,8 @@ void checkFence() {
     double dist   = distanceToFence(lastLat, lastLng);
     if (inside) {
       outsideCount = 0;
-      newStatus    = "safe";
+      double limit = nearMeters + (cowNear ? NEAR_HYSTERESIS_M : 0);
+      newStatus    = dist <= limit ? "near" : "safe";
     } else {
       if (outsideCount < BREACH_CONFIRM) outsideCount++;
       if (outsideCount >= BREACH_CONFIRM) newStatus = "breach";
@@ -566,8 +583,9 @@ void checkFence() {
   if (newStatus != lastStatus) {
     lastStatus = newStatus;
     Serial.println("[STATUS] → " + newStatus);
-    if (newStatus == "breach") setCowBreached();
-    else                       setCowSafe();
+    if      (newStatus == "breach") setCowBreached();
+    else if (newStatus == "near")   setCowNear();
+    else                            setCowSafe();
   }
 }
 
@@ -590,7 +608,7 @@ void pushGPS() {
   upd.set("signal",   sig);
   upd.set("firmware", FIRMWARE_VERSION);
   upd.set("status",   lastStatus);
-  upd.set("buzzer",   cowOutside);
+  upd.set("buzzer",   cowOutside || cowNear);
   upd.set("motor",    cowOutside);
 
   if (gpsFixed) {
