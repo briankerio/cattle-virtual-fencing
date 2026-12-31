@@ -83,26 +83,26 @@ ESP32
 
 | Image | Component | Purpose |
 |---|---|---|
-| <img src="images/components/esp32-devkit-v1.png" width="180"> | **ESP32 DOIT DevKit V1** (ESP-WROOM-32) | Main controller: reads the GPS, checks the boundary, drives the alerts and sends data over WiFi |
-| <img src="images/components/neo6m-gps.png" width="180"> | **NEO-6M GPS module** (GY-GPS6MV2) with ceramic patch antenna | Gets the cow's latitude and longitude |
-| <img src="images/components/mpu6050.png" width="180"> | **MPU-6050** accelerometer and gyroscope | Detects movement and activity (walking, resting, grazing) |
+| <img src="images/components/esp32-devkit-v1.png" alt="esp32 devkit v1" width="180"> | **ESP32 DOIT DevKit V1** (ESP-WROOM-32) | Main controller: reads the GPS, checks the boundary, drives the alerts and sends data over WiFi |
+| <img src="images/components/neo6m-gps.png" alt="neo6m gps" width="180"> | **NEO-6M GPS module** (GY-GPS6MV2) with ceramic patch antenna | Gets the cow's latitude and longitude |
+| <img src="images/components/mpu6050.png" alt="mpu6050" width="180"> | **MPU-6050** accelerometer and gyroscope | Detects movement and activity (walking, resting, grazing) |
 
 ### Alerts (Outputs)
 
 | Image | Component | Purpose |
 |---|---|---|
-| <img src="images/components/buzzer-module.png" width="180"> | **Buzzer module** (YL-44) | Sound warning when the cow is near the boundary |
-| <img src="images/components/coin-vibration-motor.png" width="180"> | **Coin vibration motor** | Vibration alert when the cow is outside the boundary |
-| <img src="images/components/mosfet-module.png" width="180"> | **MOSFET driver module** | Switches the vibration motor, since an ESP32 pin cannot supply the motor current directly (a 2N2222 transistor can be used instead) |
+| <img src="images/components/buzzer-module.png" alt="buzzer module" width="180"> | **Buzzer module** (YL-44) | Sound warning when the cow is near the boundary |
+| <img src="images/components/coin-vibration-motor.png" alt="coin vibration motor" width="180"> | **Coin vibration motor** | Vibration alert when the cow is outside the boundary |
+| <img src="images/components/mosfet-module.png" alt="mosfet module" width="180"> | **MOSFET driver module** | Switches the vibration motor, since an ESP32 pin cannot supply the motor current directly (a 2N2222 transistor can be used instead) |
 
 ### Power
 
 | Image | Component | Purpose |
 |---|---|---|
-| <img src="images/components/18650-battery.png" width="180"> | **18650 Li-ion battery** (3.7 V, 3000 mAh) | Main power source for the collar |
-| <img src="images/components/18650-holder.png" width="180"> | **18650 battery holder** | Holds the battery securely inside the housing |
-| <img src="images/components/tp4056-charger.png" width="180"> | **TP4056 USB-C charger with protection** | Charges the battery and protects it from overcharge, over-discharge and short circuit |
-| <img src="images/components/buck-boost-converter.png" width="180"> | **DC-DC auto buck-boost converter** | Provides a steady supply voltage as the battery voltage drops |
+| <img src="images/components/18650-battery.png" alt="18650 battery" width="180"> | **18650 Li-ion battery** (3.7 V, 3000 mAh) | Main power source for the collar |
+| <img src="images/components/18650-holder.png" alt="18650 holder" width="180"> | **18650 battery holder** | Holds the battery securely inside the housing |
+| <img src="images/components/tp4056-charger.png" alt="tp4056 charger" width="180"> | **TP4056 USB-C charger with protection** | Charges the battery and protects it from overcharge, over-discharge and short circuit |
+| <img src="images/components/buck-boost-converter.png" alt="buck boost converter" width="180"> | **DC-DC auto buck-boost converter** | Provides a steady supply voltage as the battery voltage drops |
 
 > **Check the converter's input range.** The pictured board is rated for 5-30 V input, but a single 18650 cell supplies only about 3.0-4.2 V. Use a boost converter that accepts 3 V input, and set its output to 5 V before connecting the ESP32.
 
@@ -110,9 +110,9 @@ ESP32
 
 | Image | Component | Purpose |
 |---|---|---|
-| <img src="images/components/lora-ra02.png" width="180"> | **LoRa Ra-02** (SX1278, 433 MHz) | Long-range, low-power radio for areas without WiFi |
-| <img src="images/components/lora-ra02-spring-antenna.png" width="180"> | **433 MHz spring antenna** | Compact antenna that fits inside the collar housing |
-| <img src="images/components/sma-antenna.png" width="180"> | **433 MHz SMA antenna** | Larger antenna for the base station / gateway, for better range |
+| <img src="images/components/lora-ra02.png" alt="lora ra02" width="180"> | **LoRa Ra-02** (SX1278, 433 MHz) | Long-range, low-power radio for areas without WiFi |
+| <img src="images/components/lora-ra02-spring-antenna.png" alt="lora ra02 spring antenna" width="180"> | **433 MHz spring antenna** | Compact antenna that fits inside the collar housing |
+| <img src="images/components/sma-antenna.png" alt="sma antenna" width="180"> | **433 MHz SMA antenna** | Larger antenna for the base station / gateway, for better range |
 
 > **Note:** The current firmware ([virtual_fencing.ino](virtual_fencing.ino)) uses the ESP32, GPS, buzzer and vibration motor. The MPU-6050 and LoRa module are included for expansion.
 
@@ -122,13 +122,13 @@ These sizes are useful when designing the collar housing.
 
 | ESP32 DevKit V1 (27.94 x 50.80 mm) | LoRa Ra-02 (20 x 28 mm) |
 |---|---|
-| <img src="images/components/esp32-devkit-v1-dimensions.png" width="300"> | <img src="images/components/lora-ra02-dimensions.png" width="300"> |
+| <img src="images/components/esp32-devkit-v1-dimensions.png" alt="esp32 devkit v1 dimensions" width="300"> | <img src="images/components/lora-ra02-dimensions.png" alt="lora ra02 dimensions" width="300"> |
 
 ### Other Views
 
 | NEO-6M with antenna | MPU-6050 with headers | Ra-02 with antenna |
 |---|---|---|
-| <img src="images/components/neo6m-gps-antenna.png" width="200"> | <img src="images/components/mpu6050-headers.png" width="200"> | <img src="images/components/lora-ra02-antenna.png" width="200"> |
+| <img src="images/components/neo6m-gps-antenna.png" alt="neo6m gps antenna" width="200"> | <img src="images/components/mpu6050-headers.png" alt="mpu6050 headers" width="200"> | <img src="images/components/lora-ra02-antenna.png" alt="lora ra02 antenna" width="200"> |
 
 ### Other Materials
 
@@ -154,7 +154,7 @@ These sizes are useful when designing the collar housing.
 
 ## Basic Hardware Connections
 
-<img src="images/components/esp32-gps-breadboard.png" width="450">
+<img src="images/components/esp32-gps-breadboard.png" alt="esp32 gps breadboard" width="450">
 
 *ESP32 and NEO-6M GPS module connected on a breadboard for testing.*
 
@@ -351,8 +351,8 @@ Commercial livestock collars, shown for reference when designing this project's 
 
 | | |
 |---|---|
-| <img src="images/wearable/reference-collar-1.png" width="380"> | <img src="images/wearable/reference-collar-2.png" width="380"> |
-| <img src="images/wearable/reference-collar-3.png" width="380"> | <img src="images/wearable/reference-collar-4.png" width="380"> |
+| <img src="images/wearable/reference-collar-1.png" alt="reference collar 1" width="380"> | <img src="images/wearable/reference-collar-2.png" alt="reference collar 2" width="380"> |
+| <img src="images/wearable/reference-collar-3.png" alt="reference collar 3" width="380"> | <img src="images/wearable/reference-collar-4.png" alt="reference collar 4" width="380"> |
 
 Design ideas taken from these collars:
 
