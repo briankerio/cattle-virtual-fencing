@@ -4,6 +4,7 @@
 #include <TinyGPSPlus.h>
 #include <HardwareSerial.h>
 #include <esp_system.h>
+#include <Preferences.h>
 
 // ─────────────────────────────────────────
 // CONFIG
@@ -125,6 +126,7 @@ double fenceLat[MAX_FENCE_POINTS];
 double fenceLng[MAX_FENCE_POINTS];
 int    fencePointCount = 0;
 bool   fenceLoaded     = false;
+Preferences prefs;
 
 // ─────────────────────────────────────────
 // FORWARD DECLARATIONS
@@ -135,6 +137,8 @@ void connectWiFi();
 void signUpFirebase();
 void loadSettings();
 void loadFence();
+void saveFence();
+void unloadFence();
 void initCow();
 void feedGPS();
 void checkFence();
@@ -308,6 +312,26 @@ double distanceToFence(double lat, double lng) {
 }
 
 // ─────────────────────────────────────────
+// SAVED FENCE (flash)
+// ─────────────────────────────────────────
+void saveFence() {
+  prefs.begin("fence", false);
+  prefs.putBytes("lat", fenceLat, sizeof(fenceLat));
+  prefs.putBytes("lng", fenceLng, sizeof(fenceLng));
+  prefs.putInt("count", fencePointCount);
+  prefs.end();
+  Serial.println("[Fence] Saved to flash");
+}
+
+void unloadFence() {
+  if (!fenceLoaded) return;
+  fenceLoaded = false;
+  prefs.begin("fence", false);
+  prefs.clear();
+  prefs.end();
+}
+
+// ─────────────────────────────────────────
 // LOAD FENCE
 // ─────────────────────────────────────────
 void loadFence() {
@@ -318,7 +342,7 @@ void loadFence() {
   if (!Firebase.RTDB.getJSON(&fbData, zonesPath.c_str())) {
     if (fbData.httpCode() == FIREBASE_ERROR_PATH_NOT_EXIST) {
       Serial.println("[Fence] No zones found");
-      fenceLoaded = false;
+      unloadFence();
     } else {
       Serial.println("[Fence] Request failed — keeping current fence");
     }
@@ -332,7 +356,7 @@ void loadFence() {
   if (zoneCount == 0) {
     Serial.println("[Fence] No zones in database");
     zonesJson.iteratorEnd();
-    fenceLoaded = false;
+    unloadFence();
     return;
   }
 
@@ -401,15 +425,20 @@ void loadFence() {
   }
 
   if (newCount >= 3) {
+    size_t bytes   = newCount * sizeof(double);
+    bool   changed = !fenceLoaded || newCount != fencePointCount ||
+                     memcmp(fenceLat, newLat, bytes) != 0 ||
+                     memcmp(fenceLng, newLng, bytes) != 0;
     memcpy(fenceLat, newLat, sizeof(fenceLat));
     memcpy(fenceLng, newLng, sizeof(fenceLng));
     fencePointCount = newCount;
     fenceLoaded = true;
     lastZoneKey = zoneKey;
     lastFenceLoad = millis();
+    if (changed) saveFence();
     Serial.println("[Fence] Loaded " + String(fencePointCount) + " points OK");
   } else {
-    fenceLoaded = false;
+    unloadFence();
     Serial.println("[Fence] Not enough points — found: " + String(newCount));
   }
 }
