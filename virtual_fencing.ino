@@ -643,6 +643,7 @@ bool gpsAccurate() {
 // ─────────────────────────────────────────
 void checkFence() {
   String newStatus = lastStatus.isEmpty() ? "safe" : lastStatus;
+  if (!gpsFixed) outsideCount = 0;
 
   if (gpsFixed && fenceLoaded && !gpsAccurate()) {
     Serial.println("[GPS] Low-quality fix — keeping current status");
