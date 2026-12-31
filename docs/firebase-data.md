@@ -28,6 +28,7 @@ The firmware uses three paths in the Realtime Database.
 | Field | Example | Meaning |
 |---|---|---|
 | `buzzerDelay` | `"3 s"` | Gap between beeps in whole seconds, from 1 to 60 |
+| `nearDistance` | `5` | Distance from the fence, in metres, at which the buzzer starts, from 1 to 100 |
 
 ## `/cows/<COW_ID>` (written by the collar)
 

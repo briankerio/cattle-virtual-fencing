@@ -468,6 +468,13 @@ void loadSettings() {
     beepOffMs = (unsigned long)s * 1000UL;
     Serial.println("[Settings] Beep gap: " + String(beepOffMs) + "ms");
   }
+
+  json.get(result, "nearDistance");
+  if (result.success) {
+    double m = result.to<String>().toDouble();
+    if (m > 0) nearMeters = constrain(m, 1.0, 100.0);
+    Serial.printf("[Settings] Near distance: %.1f m\n", nearMeters);
+  }
 }
 
 // ─────────────────────────────────────────
