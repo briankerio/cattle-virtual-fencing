@@ -296,6 +296,8 @@ Google Maps
 
 See [Firmware Settings](docs/firmware-settings.md) for the options you can change.
 
+See [Alerts](docs/alerts.md) for what the buzzer and motor mean.
+
 ### Web Application
 
 > **Note:** The dashboard source is not included in this repository yet.
