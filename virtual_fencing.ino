@@ -141,6 +141,7 @@ void saveFence();
 void restoreFence();
 void unloadFence();
 void initCow();
+int  batteryPercent();
 void feedGPS();
 void checkFence();
 void pushGPS();
@@ -604,7 +605,7 @@ void initCow() {
   json.set("tag",       COW_TAG);
   json.set("latitude",  0.0);
   json.set("longitude", 0.0);
-  json.set("battery",   85);
+  json.set("battery",   batteryPercent());
   json.set("signal",    "Strong");
   json.set("status",    "safe");
   json.set("buzzer",    false);
