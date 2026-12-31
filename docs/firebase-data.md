@@ -47,6 +47,10 @@ The firmware uses three paths in the Realtime Database.
 | `firmware` | string | Firmware version of the collar |
 | `battery` | number | Percent. A fixed 85 unless `BATTERY_PIN` is enabled in the firmware |
 
+## Sample data
+
+[sample-database.json](sample-database.json) contains example settings and one zone. Import it into an **empty** database, because an import replaces the existing data, then change the coordinates to your own field.
+
 ## Access
 
 The collar signs in anonymously, so enable **Anonymous** under Authentication > Sign-in method in the Firebase console. Do not leave the database rules open to everyone: anyone who has the database URL could then move the fence or read the location.

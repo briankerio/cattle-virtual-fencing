@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "buzzerDelay": "3 s",
+    "nearDistance": 5
+  },
+  "zones": {
+    "zone1": {
+      "path": [
+        { "lat": -1.2861, "lng": 36.8172 },
+        { "lat": -1.2861, "lng": 36.8182 },
+        { "lat": -1.2871, "lng": 36.8182 },
+        { "lat": -1.2871, "lng": 36.8172 }
+      ]
+    }
+  }
+}
