@@ -17,9 +17,16 @@
 #define DATABASE_URL   "FIREBASE DATABASE_URL"
 #endif
 
+// Defaults. Override these in secrets.h for each collar.
+#ifndef COW_ID
 #define COW_ID   "cow001"
+#endif
+#ifndef COW_NAME
 #define COW_NAME "Bella"
+#endif
+#ifndef COW_TAG
 #define COW_TAG  "#001"
+#endif
 
 // ─────────────────────────────────────────
 // PINS
