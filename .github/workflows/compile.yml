@@ -6,6 +6,7 @@ on:
     paths: ["**.ino", "**.h", ".github/workflows/compile.yml"]
   pull_request:
     paths: ["**.ino", "**.h", ".github/workflows/compile.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read
