@@ -683,7 +683,9 @@ void checkFence() {
 // ─────────────────────────────────────────
 int batteryPercent() {
 #ifdef BATTERY_PIN
-  float volts = analogReadMilliVolts(BATTERY_PIN) * 2 / 1000.0;
+  uint32_t total = 0;
+  for (int i = 0; i < 16; i++) total += analogReadMilliVolts(BATTERY_PIN);
+  float volts = total / 16.0 * 2 / 1000.0;
   return constrain((int)((volts - 3.3) / (4.2 - 3.3) * 100), 0, 100);
 #else
   return 85;  // placeholder, not a measurement
