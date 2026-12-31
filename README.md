@@ -1,5 +1,7 @@
 # Virtual-fencing 
 
+[![Compile firmware](https://github.com/briankerio/cattle-virtual-fencing/actions/workflows/compile.yml/badge.svg)](https://github.com/briankerio/cattle-virtual-fencing/actions/workflows/compile.yml)
+
 An IoT-based smart livestock monitoring system that uses GPS, ESP32, Firebase, and a web-based map to track cattle and implement a virtual geographical boundary.
 
 ## Contents
