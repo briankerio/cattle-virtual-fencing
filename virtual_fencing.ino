@@ -118,6 +118,7 @@ void loadSettings();
 void loadFence();
 void initCow();
 void feedGPS();
+void checkFence();
 void pushGPS();
 void runBeepPattern();
 void setCowBreached();
@@ -209,6 +210,7 @@ void loop() {
 
   if (millis() - lastGPSPush >= GPS_PUSH_MS) {
     lastGPSPush = millis();
+    checkFence();
     pushGPS();
   }
 
@@ -489,17 +491,9 @@ void feedGPS() {
 }
 
 // ─────────────────────────────────────────
-// PUSH GPS + FENCE CHECK
+// FENCE CHECK + ALERTS (works offline)
 // ─────────────────────────────────────────
-void pushGPS() {
-  int    rssi = WiFi.RSSI();
-  String sig  = rssi > -55 ? "Strong" : rssi > -70 ? "Medium" : "Weak";
-  float  spd  = (gpsFixed && gps.speed.isValid()) ? gps.speed.kmph() : 0.0;
-  String act  = "Resting";
-  if      (spd > RUNNING_KMPH) act = "Running";
-  else if (spd > MOVING_KMPH) act = "Moving";
-  else if (gpsFixed)  act = "Grazing";
-
+void checkFence() {
   String newStatus = lastStatus.isEmpty() ? "safe" : lastStatus;
 
   if (gpsFixed && fenceLoaded) {
@@ -522,15 +516,27 @@ void pushGPS() {
     if (newStatus == "breach") setCowBreached();
     else                       setCowSafe();
   }
+}
 
-  // Alerts above work offline; only the upload needs Firebase
+// ─────────────────────────────────────────
+// PUSH GPS
+// ─────────────────────────────────────────
+void pushGPS() {
   if (!Firebase.ready()) return;
+
+  int    rssi = WiFi.RSSI();
+  String sig  = rssi > -55 ? "Strong" : rssi > -70 ? "Medium" : "Weak";
+  float  spd  = (gpsFixed && gps.speed.isValid()) ? gps.speed.kmph() : 0.0;
+  String act  = "Resting";
+  if      (spd > RUNNING_KMPH) act = "Running";
+  else if (spd > MOVING_KMPH) act = "Moving";
+  else if (gpsFixed)  act = "Grazing";
 
   FirebaseJson upd;
   upd.set("battery",  85);
   upd.set("signal",   sig);
   upd.set("firmware", FIRMWARE_VERSION);
-  upd.set("status",   newStatus);
+  upd.set("status",   lastStatus);
   upd.set("buzzer",   cowOutside);
   upd.set("motor",    cowOutside);
 
