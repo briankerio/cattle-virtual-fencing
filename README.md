@@ -318,6 +318,8 @@ Open Serial Monitor at 115200 baud and look for these messages:
 | `[FB] Sign-up failed` | API key, and that anonymous sign-in is enabled in Firebase |
 | `[GPS] No data from module` | GPS power, TX/RX wiring and baud rate |
 | `[GPS] No fix` | Move outdoors with a clear view of the sky. The first fix can take several minutes. |
+| `[GPS] Low-quality fix` | Clear view of the sky, and that the antenna faces up. The status does not change until the fix improves. |
+| `(brownout` after the reset reason | Battery charge, converter output and power wiring |
 | `[Fence] No zones found` | That a zone exists under `/zones` in the database |
 | `[Fence] Not enough points` | That the zone has at least 3 points |
 
