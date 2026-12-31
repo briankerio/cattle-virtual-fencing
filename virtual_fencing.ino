@@ -398,6 +398,7 @@ void loadSettings() {
 // ─────────────────────────────────────────
 void connectWiFi() {
   WiFi.persistent(false);
+  WiFi.setHostname(COW_ID);
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.print("[WiFi] Connecting");
