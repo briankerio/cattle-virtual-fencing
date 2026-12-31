@@ -661,6 +661,7 @@ void pushGPS() {
   FirebaseJson upd;
   upd.set("battery",  batteryPercent());
   upd.set("signal",   sig);
+  upd.set("lastSeen/.sv", "timestamp");  // filled in by the server
   upd.set("firmware", FIRMWARE_VERSION);
   upd.set("status",   lastStatus);
   upd.set("buzzer",   cowOutside || cowNear);
