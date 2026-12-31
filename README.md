@@ -345,6 +345,13 @@ The electronics are packaged as a wearable collar that is fastened around the co
 * **Safety:** don't leave any exposed wires or sharp parts, and secure the battery so it can't be punctured or overheat.
 * **Maintenance:** make the battery easy to reach for charging or replacement without taking the collar apart.
 
+### Animal Welfare
+
+* Introduce the collar while the animal is watched, and give it time to learn what the alerts mean.
+* Check the neck for rubbing, swelling or sores every day at first, then regularly.
+* Remove the collar if the animal shows signs of stress or injury.
+* Keep a physical barrier next to roads, water and other hazards. A virtual fence can fail when the GPS or battery does.
+
 ### Reference Designs
 
 Commercial livestock collars, shown for reference when designing this project's wearable device:
