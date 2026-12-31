@@ -60,3 +60,17 @@ Use this instead of the 2N2222 circuit when a MOSFET driver module is fitted.
 | V- | Motor - |
 
 Some of these modules use an IRF520, which does not switch on fully from a 3.3 V signal. That is usually enough for a small coin motor, but use a logic-level MOSFET for anything larger.
+
+## Power
+
+```text
+18650 cell → TP4056 B+ / B-
+TP4056 OUT+ / OUT- → Boost converter IN+ / IN-
+Boost converter OUT+ (5 V) → ESP32 VIN
+Boost converter OUT-       → ESP32 GND
+```
+
+* Set the converter output to 5 V with a multimeter **before** connecting the ESP32.
+* Take the load from OUT+ and OUT-, not from B+ and B-, so that the protection circuit is used.
+* Do not power the ESP32 from USB and VIN at the same time.
+* All grounds must be connected together.
