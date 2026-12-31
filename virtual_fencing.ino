@@ -52,6 +52,7 @@
 #define FB_TIMEOUT_MS    5000
 #define MAX_BEEP_GAP_S   60
 #define GPS_STALE_MS     5000
+#define BREACH_CONFIRM   3      // readings outside before alerting
 #define GPS_MIN_SATS     4
 #define GPS_MAX_HDOP     5.0
 
@@ -88,6 +89,7 @@ bool   signedUp      = false;
 bool   cowOutside    = false;
 bool   beepPhase     = false;
 bool   gpsFixed      = false;
+int    outsideCount  = 0;
 double lastLat       = 0;
 double lastLng       = 0;
 String lastStatus    = "";
@@ -515,7 +517,13 @@ void checkFence() {
     Serial.println("[GPS] Low-quality fix — keeping current status");
   } else if (gpsFixed && fenceLoaded) {
     bool inside = isInsideFence(lastLat, lastLng);
-    newStatus   = inside ? "safe" : "breach";
+    if (inside) {
+      outsideCount = 0;
+      newStatus    = "safe";
+    } else {
+      if (outsideCount < BREACH_CONFIRM) outsideCount++;
+      if (outsideCount >= BREACH_CONFIRM) newStatus = "breach";
+    }
     Serial.printf("[GPS] %.6f, %.6f — %s fence\n",
                   lastLat, lastLng, inside ? "INSIDE" : "OUTSIDE");
   } else if (gpsFixed && !fenceLoaded) {
