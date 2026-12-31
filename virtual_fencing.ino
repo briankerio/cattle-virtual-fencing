@@ -41,6 +41,10 @@
 #define BUZZER_ACTIVE_LOW 0   // set to 1 if the buzzer sounds when it should be silent
 #define GPS_BAUD    9600
 
+// Battery through a divider of two equal resistors (e.g. 100k + 100k).
+// Uncomment once the divider is fitted. Use an ADC1 pin (GPIO32-39).
+// #define BATTERY_PIN 34
+
 // ─────────────────────────────────────────
 // TIMINGS
 // ─────────────────────────────────────────
@@ -629,6 +633,18 @@ void checkFence() {
 }
 
 // ─────────────────────────────────────────
+// BATTERY
+// ─────────────────────────────────────────
+int batteryPercent() {
+#ifdef BATTERY_PIN
+  float volts = analogReadMilliVolts(BATTERY_PIN) * 2 / 1000.0;
+  return constrain((int)((volts - 3.3) / (4.2 - 3.3) * 100), 0, 100);
+#else
+  return 85;  // placeholder, not a measurement
+#endif
+}
+
+// ─────────────────────────────────────────
 // PUSH GPS
 // ─────────────────────────────────────────
 void pushGPS() {
@@ -643,7 +659,7 @@ void pushGPS() {
   else if (gpsFixed)  act = "Grazing";
 
   FirebaseJson upd;
-  upd.set("battery",  85);
+  upd.set("battery",  batteryPercent());
   upd.set("signal",   sig);
   upd.set("firmware", FIRMWARE_VERSION);
   upd.set("status",   lastStatus);
