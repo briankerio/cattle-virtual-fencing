@@ -18,6 +18,8 @@
 #define DATABASE_URL   "FIREBASE DATABASE_URL"
 #endif
 
+#define FIRMWARE_VERSION "1.1.0"
+
 // Defaults. Override these in secrets.h for each collar.
 #ifndef COW_ID
 #define COW_ID   "cow001"
@@ -140,7 +142,7 @@ void setup() {
   Serial.begin(115200);
   delay(500);
   Serial.println("\n============================");
-  Serial.println("  VirtualFence Starting");
+  Serial.println("  VirtualFence " FIRMWARE_VERSION);
   Serial.println("============================");
 
   esp_reset_reason_t reason = esp_reset_reason();
@@ -522,6 +524,7 @@ void pushGPS() {
   FirebaseJson upd;
   upd.set("battery",  85);
   upd.set("signal",   sig);
+  upd.set("firmware", FIRMWARE_VERSION);
   upd.set("status",   newStatus);
   upd.set("buzzer",   cowOutside);
   upd.set("motor",    cowOutside);
