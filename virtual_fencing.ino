@@ -321,6 +321,11 @@ void loadFence() {
       continue;
     }
 
+    if (fabs(lat) > 90.0 || fabs(lng) > 180.0) {
+      Serial.printf("[Fence] Point %d is out of range — keeping current fence\n", i);
+      return;
+    }
+
     newLat[newCount] = lat;
     newLng[newCount] = lng;
     Serial.printf("[Fence] Point %d: %.8f, %.8f\n", newCount, lat, lng);
