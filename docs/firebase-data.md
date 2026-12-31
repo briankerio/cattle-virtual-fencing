@@ -54,3 +54,5 @@ The firmware uses three paths in the Realtime Database.
 ## Access
 
 The collar signs in anonymously, so enable **Anonymous** under Authentication > Sign-in method in the Firebase console. Do not leave the database rules open to everyone: anyone who has the database URL could then move the fence or read the location.
+
+[database.rules.json](database.rules.json) is a starting point. Collars, which sign in anonymously, can write cow records but cannot change zones or settings. The dashboard must sign in with a real account to edit them. Anyone who can sign in anonymously can still read the data and write cow records, so tighten the rules before real use.

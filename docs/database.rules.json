@@ -1,0 +1,14 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    "cows": {
+      ".write": "auth != null"
+    },
+    "zones": {
+      ".write": "auth != null && auth.provider != 'anonymous'"
+    },
+    "settings": {
+      ".write": "auth != null && auth.provider != 'anonymous'"
+    }
+  }
+}
