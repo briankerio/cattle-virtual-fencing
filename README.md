@@ -2,6 +2,21 @@
 
 An IoT-based smart livestock monitoring system that uses GPS, ESP32, Firebase, and a web-based map to track cattle and implement a virtual geographical boundary.
 
+## Contents
+
+* [Project Overview](#project-overview)
+* [Main Features](#main-features)
+* [Repository Contents](#repository-contents)
+* [System Architecture](#system-architecture)
+* [Hardware Components](#hardware-components)
+* [Basic Hardware Connections](#basic-hardware-connections)
+* [Working Principle](#working-principle)
+* [Setup](#setup)
+* [Troubleshooting](#troubleshooting)
+* [Wearable Device](#wearable-device-output)
+* [Limitations](#limitations)
+* [Future Scope](#future-scope)
+
 ## Project Overview
 
 Traditional livestock management often depends on physical fencing and continuous manual monitoring. These methods can be costly, difficult to maintain, and ineffective for monitoring animals over large areas.
