@@ -257,6 +257,33 @@ bool isInsideFence(double lat, double lng) {
 }
 
 // ─────────────────────────────────────────
+// DISTANCE TO FENCE — metres to the nearest edge
+// Flat-earth approximation, accurate at farm scale
+// ─────────────────────────────────────────
+double distanceToFence(double lat, double lng) {
+  const double M_PER_DEG = 111320.0;
+  double lngScale = M_PER_DEG * cos(radians(lat));
+  double best     = 1e9;
+
+  for (int i = 0, j = fencePointCount - 1; i < fencePointCount; j = i++) {
+    // Edge end points relative to the cow, in metres
+    double ax = (fenceLng[j] - lng) * lngScale;
+    double ay = (fenceLat[j] - lat) * M_PER_DEG;
+    double bx = (fenceLng[i] - lng) * lngScale;
+    double by = (fenceLat[i] - lat) * M_PER_DEG;
+    double dx = bx - ax, dy = by - ay;
+    double len2 = dx * dx + dy * dy;
+
+    // Closest point on the edge to the cow
+    double t = len2 > 0 ? -(ax * dx + ay * dy) / len2 : 0;
+    t = constrain(t, 0.0, 1.0);
+    double d = hypot(ax + t * dx, ay + t * dy);
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+// ─────────────────────────────────────────
 // LOAD FENCE
 // ─────────────────────────────────────────
 void loadFence() {
@@ -516,7 +543,8 @@ void checkFence() {
   if (gpsFixed && fenceLoaded && !gpsAccurate()) {
     Serial.println("[GPS] Low-quality fix — keeping current status");
   } else if (gpsFixed && fenceLoaded) {
-    bool inside = isInsideFence(lastLat, lastLng);
+    bool   inside = isInsideFence(lastLat, lastLng);
+    double dist   = distanceToFence(lastLat, lastLng);
     if (inside) {
       outsideCount = 0;
       newStatus    = "safe";
@@ -524,8 +552,8 @@ void checkFence() {
       if (outsideCount < BREACH_CONFIRM) outsideCount++;
       if (outsideCount >= BREACH_CONFIRM) newStatus = "breach";
     }
-    Serial.printf("[GPS] %.6f, %.6f — %s fence\n",
-                  lastLat, lastLng, inside ? "INSIDE" : "OUTSIDE");
+    Serial.printf("[GPS] %.6f, %.6f — %s fence, %.1f m from edge\n",
+                  lastLat, lastLng, inside ? "INSIDE" : "OUTSIDE", dist);
   } else if (gpsFixed && !fenceLoaded) {
     newStatus = "safe";
     Serial.println("[GPS] Fix OK but no fence loaded");
