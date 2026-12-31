@@ -546,15 +546,21 @@ void loadSettings() {
     String v = result.stringValue;
     v.replace(" s", ""); v.trim();
     long s = constrain(v.toInt(), 1L, (long)MAX_BEEP_GAP_S);
-    beepOffMs = (unsigned long)s * 1000UL;
-    Serial.println("[Settings] Beep gap: " + String(beepOffMs) + "ms");
+    unsigned long gap = (unsigned long)s * 1000UL;
+    if (gap != beepOffMs) {
+      beepOffMs = gap;
+      Serial.println("[Settings] Beep gap: " + String(beepOffMs) + "ms");
+    }
   }
 
   json.get(result, "nearDistance");
   if (result.success) {
     double m = result.to<String>().toDouble();
-    if (m > 0) nearMeters = constrain(m, 1.0, 100.0);
-    Serial.printf("[Settings] Near distance: %.1f m\n", nearMeters);
+    m = m > 0 ? constrain(m, 1.0, 100.0) : nearMeters;
+    if (m != nearMeters) {
+      nearMeters = m;
+      Serial.printf("[Settings] Near distance: %.1f m\n", nearMeters);
+    }
   }
 }
 
