@@ -45,6 +45,7 @@
 #define FENCE_REFRESH_MS 60000
 #define WIFI_RETRY_MS    30000
 #define SIGNUP_RETRY_MS  30000
+#define FB_TIMEOUT_MS    5000
 #define MAX_BEEP_GAP_S   60
 #define GPS_STALE_MS     5000
 
@@ -154,6 +155,8 @@ void setup() {
   fbConfig.api_key               = API_KEY;
   fbConfig.database_url          = DATABASE_URL;
   fbConfig.token_status_callback = tokenCB;
+  fbConfig.timeout.socketConnection = FB_TIMEOUT_MS;
+  fbConfig.timeout.serverResponse   = FB_TIMEOUT_MS;
   Firebase.begin(&fbConfig, &fbAuth);
   Firebase.reconnectWiFi(true);
   signUpFirebase();
