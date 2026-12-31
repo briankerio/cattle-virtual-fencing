@@ -1,0 +1,32 @@
+name: Compile firmware
+
+on:
+  push:
+    branches: [master]
+    paths: ["**.ino", "**.h", ".github/workflows/compile.yml"]
+  pull_request:
+    paths: ["**.ino", "**.h", ".github/workflows/compile.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the ESP32 core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.11
+          arduino-cli lib install "TinyGPSPlus" "Firebase Arduino Client Library for ESP8266 and ESP32"
+      - name: Compile
+        run: |
+          # Arduino requires the folder to have the same name as the sketch
+          mkdir -p "$RUNNER_TEMP/virtual_fencing"
+          cp virtual_fencing.ino "$RUNNER_TEMP/virtual_fencing/"
+          arduino-cli compile -b esp32:esp32:esp32doit-devkit-v1 "$RUNNER_TEMP/virtual_fencing"
