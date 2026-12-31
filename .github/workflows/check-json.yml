@@ -1,0 +1,24 @@
+name: Check JSON files
+
+on:
+  push:
+    branches: [master]
+    paths: ["docs/*.json", ".github/workflows/check-json.yml"]
+  pull_request:
+    paths: ["docs/*.json", ".github/workflows/check-json.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse each file
+        run: |
+          for f in docs/*.json; do
+            echo "$f"
+            python3 -m json.tool "$f" > /dev/null || exit 1
+          done
