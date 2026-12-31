@@ -42,6 +42,7 @@ The firmware uses three paths in the Realtime Database.
 | `buzzer` | boolean | `true` while the cow is near or outside the fence |
 | `motor` | boolean | `true` while the cow is outside the fence |
 | `signal` | string | WiFi strength: `Strong`, `Medium` or `Weak` |
+| `rssi` | number | WiFi signal strength in dBm. Closer to 0 is stronger. |
 | `satellites` | number | Satellites used in the last fix |
 | `lastSeen` | number | Server time of the last upload, in milliseconds since 1970 |
 | `firmware` | string | Firmware version of the collar |

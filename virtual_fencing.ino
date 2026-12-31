@@ -716,6 +716,7 @@ void pushGPS() {
   FirebaseJson upd;
   upd.set("battery",  batteryPercent());
   upd.set("signal",   sig);
+  upd.set("rssi",     rssi);
   upd.set("satellites", (int)gps.satellites.value());
   upd.set("lastSeen/.sv", "timestamp");  // filled in by the server
   upd.set("firmware", FIRMWARE_VERSION);
