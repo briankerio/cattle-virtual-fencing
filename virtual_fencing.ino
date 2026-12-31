@@ -569,6 +569,7 @@ void connectWiFi() {
   int t = 0;
   while (WiFi.status() != WL_CONNECTED && t < 40) {
     delay(500); Serial.print("."); t++;
+    feedGPS();
   }
   Serial.println(WiFi.status() == WL_CONNECTED ?
     " OK: " + WiFi.localIP().toString() : " FAILED");
