@@ -76,3 +76,13 @@ Boost converter OUT-       → ESP32 GND
 * Take the load from OUT+ and OUT-, not from B+ and B-, so that the protection circuit is used.
 * Do not power the ESP32 from USB and VIN at the same time.
 * All grounds must be connected together.
+
+## Battery Measurement (optional)
+
+```text
+Battery + → 100kΩ → GPIO34 → 100kΩ → GND
+```
+
+* The two equal resistors halve the voltage, so a full cell (4.2 V) reads as 2.1 V. Never connect the battery directly to an ESP32 pin.
+* Connect it to the battery side of the converter, not to its 5 V output.
+* Uncomment `BATTERY_PIN` in the firmware once the divider is fitted.
