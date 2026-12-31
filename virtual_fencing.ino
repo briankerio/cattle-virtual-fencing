@@ -728,6 +728,7 @@ void pushGPS() {
     upd.set("latitude",  lastLat);
     upd.set("longitude", lastLng);
     upd.set("speed",     spd);
+    if (fenceLoaded) upd.set("fenceDistance", distanceToFence(lastLat, lastLng));
     upd.set("activity",  act);
   } else {
     upd.set("activity", "Searching GPS...");
