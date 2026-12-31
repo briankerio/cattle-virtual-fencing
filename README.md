@@ -370,7 +370,7 @@ Design ideas taken from these collars:
 * GPS may take time to obtain a position after startup.
 * The current prototype is designed primarily for a single monitored cow.
 * The near-boundary warning is only as precise as the GPS fix, which is typically accurate to a few metres.
-* The battery level sent to Firebase is a fixed placeholder (85%), not a measurement.
+* The battery level sent to Firebase is a fixed placeholder (85%) unless a voltage divider is fitted and `BATTERY_PIN` is enabled in the firmware.
 * Only the first zone in the database is used, with up to 20 points.
 
 ## Future Scope

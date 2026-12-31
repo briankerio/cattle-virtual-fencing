@@ -43,7 +43,7 @@ The firmware uses three paths in the Realtime Database.
 | `motor` | boolean | `true` while the cow is outside the fence |
 | `signal` | string | WiFi strength: `Strong`, `Medium` or `Weak` |
 | `firmware` | string | Firmware version of the collar |
-| `battery` | number | Fixed placeholder, not a measurement |
+| `battery` | number | Percent. A fixed 85 unless `BATTERY_PIN` is enabled in the firmware |
 
 ## Access
 
