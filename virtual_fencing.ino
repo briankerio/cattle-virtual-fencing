@@ -205,7 +205,7 @@ void setup() {
   signUpFirebase();
 
   unsigned long t = millis();
-  while (!firebaseReady && millis() - t < 10000) {
+  while (WiFi.status() == WL_CONNECTED && !firebaseReady && millis() - t < 10000) {
     delay(300); Serial.print(".");
   }
   Serial.println();
