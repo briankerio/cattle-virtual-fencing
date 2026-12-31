@@ -2,6 +2,8 @@
 
 ![Wiring diagram](connection.png)
 
+> **Note:** The diagram includes a SIM800L GSM module. The current firmware sends data over WiFi and does not use it, so it can be left out.
+
 ## Components
 
 - ESP32
