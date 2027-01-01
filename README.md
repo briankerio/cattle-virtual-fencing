@@ -7,17 +7,22 @@ An IoT-based smart livestock monitoring system that uses GPS, ESP32, Firebase, a
 ## Contents
 
 * [Project Overview](#project-overview)
+* [Objectives](#objectives)
 * [Main Features](#main-features)
 * [Repository Contents](#repository-contents)
 * [System Architecture](#system-architecture)
 * [Hardware Components](#hardware-components)
+* [Software & Technologies](#software--technologies)
 * [Basic Hardware Connections](#basic-hardware-connections)
 * [Working Principle](#working-principle)
+* [Data Flow](#data-flow)
 * [Setup](#setup)
 * [Troubleshooting](#troubleshooting)
+* [Current Implementation](#current-implementation)
 * [Wearable Device](#wearable-device-output)
 * [Limitations](#limitations)
 * [Future Scope](#future-scope)
+* [License](#license)
 
 ## Project Overview
 
