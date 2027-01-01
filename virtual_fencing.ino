@@ -13,6 +13,7 @@
 #if __has_include("secrets.h")
 #include "secrets.h"
 #else
+#define NO_SECRETS_FILE
 #define WIFI_SSID      "WIFI SSID"
 #define WIFI_PASSWORD  "WIFI PASSWORD"
 #define API_KEY        "FIREBASE API_KEY"
@@ -175,6 +176,10 @@ void setup() {
   Serial.println("  VirtualFence " FIRMWARE_VERSION);
   Serial.println("  " COW_ID " / " COW_NAME " / " COW_TAG);
   Serial.println("============================");
+
+#ifdef NO_SECRETS_FILE
+  Serial.println("[SYS] secrets.h not found — using placeholder credentials");
+#endif
 
   esp_reset_reason_t reason = esp_reset_reason();
   Serial.printf("[SYS] Reset reason: %d%s\n", (int)reason,
