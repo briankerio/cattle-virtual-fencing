@@ -144,6 +144,7 @@ void initCow();
 int  batteryPercent();
 void feedGPS();
 void checkFence();
+void runAlerts();
 void pushGPS();
 void runBeepPattern();
 void runMotorPattern();
@@ -223,7 +224,7 @@ void setup() {
 // LOOP
 // ─────────────────────────────────────────
 void loop() {
-  feedGPS();
+  runAlerts();
 
   if (!signedUp && WiFi.status() == WL_CONNECTED &&
       millis() - lastSignUp >= SIGNUP_RETRY_MS) {
@@ -244,18 +245,10 @@ void loop() {
     loadFence();
   }
 
-  if (millis() - lastFenceCheck >= FENCE_CHECK_MS) {
-    lastFenceCheck = millis();
-    checkFence();
-  }
-
   if (millis() - lastGPSPush >= GPS_PUSH_MS) {
     lastGPSPush = millis();
     pushGPS();
   }
-
-  runBeepPattern();
-  runMotorPattern();
 
   if (WiFi.status() != WL_CONNECTED &&
       millis() - lastWiFiRetry >= WIFI_RETRY_MS) {
@@ -400,6 +393,7 @@ void loadFence() {
   int newCount = 0;
 
   for (int i = 0; i < MAX_FENCE_POINTS; i++) {
+    runAlerts();  // the download can take many seconds
     String latPath = zonesPath + "/" + zoneKey + "/path/" + i + "/lat";
     String lngPath = zonesPath + "/" + zoneKey + "/path/" + i + "/lng";
 
@@ -683,6 +677,20 @@ void checkFence() {
     else if (newStatus == "near")   setCowNear();
     else                            setCowSafe();
   }
+}
+
+// ─────────────────────────────────────────
+// RUN ALERTS — everything that must not wait for the network
+// ─────────────────────────────────────────
+void runAlerts() {
+  feedGPS();
+  if (millis() - lastFenceCheck >= FENCE_CHECK_MS) {
+    lastFenceCheck = millis();
+    checkFence();
+  }
+
+  runBeepPattern();
+  runMotorPattern();
 }
 
 // ─────────────────────────────────────────
