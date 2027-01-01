@@ -25,6 +25,7 @@
 #ifndef COW_ID
 #define COW_ID   "cow001"
 #endif
+static_assert(sizeof(COW_ID) > 1, "COW_ID must not be empty");
 #ifndef COW_NAME
 #define COW_NAME "Bella"
 #endif
