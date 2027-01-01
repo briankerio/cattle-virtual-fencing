@@ -161,6 +161,14 @@ These sizes are useful when designing the collar housing.
 * [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) by Mikal Hart
 * [Firebase Arduino Client Library for ESP8266 and ESP32](https://github.com/mobizt/Firebase-ESP-Client) by Mobizt
 
+Versions known to compile together:
+
+| Component | Version |
+|---|---|
+| ESP32 board support | 3.3.11 |
+| TinyGPSPlus | 1.1.0 |
+| Firebase Arduino Client Library | 4.4.17 |
+
 ### Web Application
 
 * HTML
