@@ -56,6 +56,7 @@ The system detects the cow's position using GPS and compares it with the predefi
 | [BillOfMaterials.xlsx](BillOfMaterials.xlsx) | Parts list |
 | [hardware/](hardware/) | Wiring diagram and connection notes |
 | [docs/](docs/) | Firebase data structure, firmware settings and field test checklist |
+| [tools/](tools/) | Script that builds fence data from coordinates |
 | [project-abstract.md](project-abstract.md) | Project abstract |
 
 ## System Architecture
