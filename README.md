@@ -55,7 +55,7 @@ The system detects the cow's position using GPS and compares it with the predefi
 | [secrets.example.h](secrets.example.h) | Template for WiFi and Firebase credentials |
 | [BillOfMaterials.xlsx](BillOfMaterials.xlsx) | Parts list |
 | [hardware/](hardware/) | Wiring diagram and connection notes |
-| [docs/](docs/) | Firebase data structure, firmware settings and field test checklist |
+| [docs/](docs/) | Setup, usage and firmware guides |
 | [tools/](tools/) | Scripts that build fence data and check the documentation links |
 | [project-abstract.md](project-abstract.md) | Project abstract |
 
