@@ -1,0 +1,19 @@
+name: Test tools
+
+on:
+  push:
+    branches: [master]
+    paths: ["tools/**", ".github/workflows/test-tools.yml"]
+  pull_request:
+    paths: ["tools/**", ".github/workflows/test-tools.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tools -v

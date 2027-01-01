@@ -13,6 +13,9 @@ build/
 .DS_Store
 Thumbs.db
 
+# Python cache
+__pycache__/
+
 # Temporary files
 *.tmp
 *.log
