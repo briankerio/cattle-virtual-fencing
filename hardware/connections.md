@@ -76,6 +76,7 @@ Boost converter OUT-       → ESP32 GND
 * Take the load from OUT+ and OUT-, not from B+ and B-, so that the protection circuit is used.
 * Do not power the ESP32 from USB and VIN at the same time.
 * All grounds must be connected together.
+* Read [Battery Safety](../docs/battery-safety.md) before charging or replacing the cell.
 
 ## Battery Measurement (optional)
 
