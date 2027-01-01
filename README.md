@@ -318,6 +318,7 @@ Open Serial Monitor at 115200 baud and look for these messages:
 
 | Message | What to check |
 |---|---|
+| `[SYS] secrets.h not found` | That `secrets.h` is in the same folder as the sketch |
 | `[WiFi] Connecting... FAILED` | Network name and password. The ESP32 supports only 2.4 GHz networks. |
 | `[FB] Sign-up failed` | API key, and that anonymous sign-in is enabled in Firebase |
 | `[GPS] No data from module` | GPS power, TX/RX wiring and baud rate |
