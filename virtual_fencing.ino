@@ -20,7 +20,7 @@
 #define DATABASE_URL   "FIREBASE DATABASE_URL"
 #endif
 
-#define FIRMWARE_VERSION "1.2.0"
+#define FIRMWARE_VERSION "1.3.0"
 
 // Defaults. Override these in secrets.h for each collar.
 #ifndef COW_ID
