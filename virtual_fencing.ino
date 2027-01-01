@@ -172,6 +172,7 @@ void setup() {
   delay(500);
   Serial.println("\n============================");
   Serial.println("  VirtualFence " FIRMWARE_VERSION);
+  Serial.println("  " COW_ID " / " COW_NAME " / " COW_TAG);
   Serial.println("============================");
 
   esp_reset_reason_t reason = esp_reset_reason();
