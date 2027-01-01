@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+* Tool that builds fence data from a list of coordinates
+* Collar ID, name and tag printed at startup
+* Warning at startup when `secrets.h` is missing
+
+### Changed
+
+* The sketch does not compile with an empty `COW_ID`
+
+### Fixed
+
+* The fence check and alerts keep running while a fence is downloaded
+
 ## 1.2.0
 
 ### Added
