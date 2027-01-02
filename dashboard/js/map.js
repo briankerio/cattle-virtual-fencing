@@ -53,5 +53,9 @@ export function createMap(element) {
     showFence(points) {
       fence.setLatLngs(points);
     },
+
+    fitFence() {
+      if (fence.getBounds().isValid()) map.fitBounds(fence.getBounds(), { padding: [30, 30] });
+    },
   };
 }
