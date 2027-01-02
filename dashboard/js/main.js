@@ -1,4 +1,5 @@
 import { renderCows } from "./cow-list.js";
+import { createMap } from "./map.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -27,6 +28,7 @@ try {
 }
 
 const state = { cows: [] };
+const map = createMap($("map"));
 
 function render() {
   renderCows($("cows"), state.cows);
