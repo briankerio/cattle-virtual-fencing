@@ -1,4 +1,5 @@
 import { el } from "./dom.js";
+import { timeAgo } from "./format.js";
 import { STATUS_LABELS } from "./status.js";
 
 function details(cow) {
@@ -6,6 +7,7 @@ function details(cow) {
     cow.tag,
     cow.activity,
     Number.isFinite(cow.speed) && `${cow.speed.toFixed(1)} km/h`,
+    `Seen ${timeAgo(cow.lastSeen)}`,
   ].filter(Boolean).join(" · ");
 }
 

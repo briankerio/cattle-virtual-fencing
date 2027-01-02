@@ -33,6 +33,9 @@ function render() {
   $("no-cows").hidden = state.cows.length > 0;
 }
 
+// Keeps the "seen" times up to date when no data arrives
+setInterval(render, 10000);
+
 function showCows(records) {
   state.cows = Object.entries(records ?? {}).map(([id, cow]) => ({ ...cow, id }));
   render();
