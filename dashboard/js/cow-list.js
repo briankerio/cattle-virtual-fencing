@@ -11,6 +11,7 @@ function details(cow) {
     Number.isFinite(cow.battery) && `Battery ${cow.battery}%`,
     cow.signal && `WiFi ${cow.signal.toLowerCase()}`,
     Number.isFinite(cow.satellites) && `${cow.satellites} satellites`,
+    Number.isFinite(cow.fenceDistance) && `${Math.round(cow.fenceDistance)} m from fence`,
     `Seen ${timeAgo(cow.lastSeen)}`,
   ].filter(Boolean).join(" · ");
 }
