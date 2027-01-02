@@ -129,3 +129,10 @@ dialog::backdrop { background: rgb(0 0 0 / 50%); }
 @media (prefers-color-scheme: dark) {
   #connection { color: #ff8a80; }
 }
+
+@media (max-width: 48rem) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 0.5rem; }
+  .map-area { order: -1; }
+  #map { flex: none; height: 50vh; min-height: 16rem; }
+  button:not(.cow-name, .cow-edit) { min-height: 2.75rem; }
+}
