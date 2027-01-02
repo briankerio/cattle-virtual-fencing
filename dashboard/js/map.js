@@ -40,5 +40,12 @@ export function createMap(element) {
         markers.get(cow.id).setTooltipContent(el("span", "", cow.name ?? cow.id));
       }
     },
+
+    // Returns false when the cow has no position yet
+    focusCow(id) {
+      const marker = markers.get(id);
+      if (marker) map.setView(marker.getLatLng(), Math.max(map.getZoom(), 17));
+      return Boolean(marker);
+    },
   };
 }

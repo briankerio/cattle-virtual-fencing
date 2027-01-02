@@ -94,3 +94,6 @@ input {
 
 .map-area { display: flex; flex-direction: column; gap: 0.5rem; }
 #map { flex: 1; min-height: 24rem; border-radius: 8px; z-index: 0; }
+
+button.cow-name { padding: 0; background: none; color: inherit; text-align: left; }
+button.cow-name:hover { text-decoration: underline; }
