@@ -1,3 +1,4 @@
+import { bannerText } from "./alerts.js";
 import { renderCows } from "./cow-list.js";
 import { summary } from "./herd.js";
 import { createMap } from "./map.js";
@@ -41,6 +42,9 @@ function render() {
   $("no-cows").hidden = state.cows.length > 0;
   map.showCows(state.cows);
   $("summary").textContent = summary(state.cows);
+  const warning = bannerText(state.cows);
+  if ($("banner").textContent !== warning) $("banner").textContent = warning;
+  $("banner").hidden = !warning;
 }
 
 const actions = {
