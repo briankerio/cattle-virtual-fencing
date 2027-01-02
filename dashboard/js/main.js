@@ -1,5 +1,6 @@
 import { renderCows } from "./cow-list.js";
 import { createMap } from "./map.js";
+import { firstZone } from "./zones.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -27,7 +28,7 @@ try {
   throw error;
 }
 
-const state = { cows: [] };
+const state = { cows: [], zone: { points: [] } };
 const map = createMap($("map"));
 
 function render() {
@@ -50,10 +51,16 @@ function showCows(records) {
   render();
 }
 
+function showZones(zones) {
+  state.zone = firstZone(zones);
+  map.showFence(state.zone.points);
+}
+
 function watchDatabase() {
   const watch = (path, show) => backend.watch(path, show);
   return [
     watch("cows", showCows),
+    watch("zones", showZones),
   ];
 }
 
