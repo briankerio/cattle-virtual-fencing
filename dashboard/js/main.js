@@ -31,10 +31,16 @@ const state = { cows: [] };
 const map = createMap($("map"));
 
 function render() {
-  renderCows($("cows"), state.cows);
+  renderCows($("cows"), state.cows, actions);
   $("no-cows").hidden = state.cows.length > 0;
   map.showCows(state.cows);
 }
+
+const actions = {
+  show(id) {
+    if (!map.focusCow(id)) showMessage("This cow has no GPS position yet.");
+  },
+};
 
 // Keeps the "seen" times up to date when no data arrives
 setInterval(render, 10000);

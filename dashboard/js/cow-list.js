@@ -15,10 +15,15 @@ function details(cow) {
   ].filter(Boolean).join(" · ");
 }
 
-function cowItem(cow) {
+function cowItem(cow, actions) {
   const item = el("li", "cow");
   const head = el("div", "cow-head");
-  head.append(el("span", "cow-name", cow.name ?? cow.id));
+  const name = el("button", "cow-name", cow.name ?? cow.id);
+  name.type = "button";
+  name.title = "Show on the map";
+  name.dataset.key = `show-${cow.id}`;
+  name.addEventListener("click", () => actions.show(cow.id));
+  head.append(name);
   const status = shownStatus(cow);
   head.append(el("span", `badge ${status}`, STATUS_LABELS[status] ?? "Unknown"));
   item.append(head);
@@ -26,6 +31,9 @@ function cowItem(cow) {
   return item;
 }
 
-export function renderCows(list, cows) {
-  list.replaceChildren(...cows.map(cowItem));
+export function renderCows(list, cows, actions) {
+  // The list is rebuilt on every update, so put the keyboard focus back
+  const focused = list.contains(document.activeElement) && document.activeElement.dataset.key;
+  list.replaceChildren(...cows.map((cow) => cowItem(cow, actions)));
+  if (focused) list.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
 }
