@@ -191,6 +191,7 @@ $("fence-delete").addEventListener("click", () => {
     attempt(() => backend.remove(`zones/${state.zone.key}`), "Fence deleted.");
   }
 });
+$("show-all").addEventListener("click", () => map.fitAll());
 
 $("settings").addEventListener("submit", (event) => {
   event.preventDefault();
