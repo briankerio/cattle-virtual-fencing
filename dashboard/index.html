@@ -14,7 +14,14 @@
 
   <p id="message" role="status" hidden></p>
 
-  <main id="app">
+  <form id="sign-in" class="panel" hidden>
+    <h2>Sign in</h2>
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+
+  <main id="app" hidden>
     <section class="panel" aria-labelledby="cows-title">
       <h2 id="cows-title">Cows</h2>
       <p>No cows yet.</p>
