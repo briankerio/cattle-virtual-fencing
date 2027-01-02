@@ -3,8 +3,9 @@ import { renderCows } from "./cow-list.js";
 import { createFenceEditor } from "./fence-editor.js";
 import { fenceProblem } from "./geo.js";
 import { byUrgency, search, summary } from "./herd.js";
-import { createMap } from "./map.js";
+import { createMap, hasPosition } from "./map.js";
 import { showSettings, toStored } from "./settings.js";
+import { addToTrails } from "./trail.js";
 import { firstZone } from "./zones.js";
 
 const $ = (id) => document.getElementById(id);
@@ -50,13 +51,14 @@ async function attempt(change, done) {
   }
 }
 
-const state = { cows: [], zone: { points: [] } };
+const state = { cows: [], zone: { points: [] }, trails: new Map() };
 const map = createMap($("map"));
 
 function render() {
   renderCows($("cows"), byUrgency(search(state.cows, $("search").value)), actions);
   $("no-cows").hidden = state.cows.length > 0;
   map.showCows(state.cows);
+  map.showTrails(state.cows.map((cow) => state.trails.get(cow.id) ?? []));
   $("summary").textContent = summary(state.cows);
   const warning = bannerText(state.cows);
   if ($("banner").textContent !== warning) $("banner").textContent = warning;
@@ -86,6 +88,7 @@ function showCows(records) {
   notifyBreach(alerts);
   if (alerts.length) beep(3);
   state.cows = cows;
+  addToTrails(state.trails, cows.filter(hasPosition));
   render();
 }
 
@@ -117,6 +120,7 @@ backend.onUser((user) => {
     stopWatching = watchDatabase();
   } else {
     state.cows = [];
+    state.trails.clear();
     render();
   }
 });

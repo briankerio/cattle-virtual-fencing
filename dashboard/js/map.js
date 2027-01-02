@@ -18,6 +18,7 @@ export function createMap(element) {
   new ResizeObserver(() => map.invalidateSize()).observe(element);
 
   const fence = L.polygon([], { color: "#1565c0", fillOpacity: 0.08, interactive: false }).addTo(map);
+  const trails = L.layerGroup().addTo(map);
   const markers = new Map();
 
   return {
@@ -58,6 +59,13 @@ export function createMap(element) {
 
     fitFence() {
       if (fence.getBounds().isValid()) map.fitBounds(fence.getBounds(), { padding: [30, 30] });
+    },
+
+    showTrails(paths) {
+      trails.clearLayers();
+      for (const path of paths) {
+        L.polyline(path, { color: "#5f6368", weight: 2, dashArray: "4", interactive: false }).addTo(trails);
+      }
     },
   };
 }
