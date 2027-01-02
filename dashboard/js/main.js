@@ -141,7 +141,8 @@ $("search").addEventListener("input", render);
 
 const editor = createFenceEditor(map.leaflet, (points) => {
   const problem = fenceProblem(points);
-  $("fence-hint").textContent = `Click the map to add corners. ${points.length} added. ${problem}`;
+  $("fence-hint").textContent =
+    `Click the map to add corners, or drag them. ${points.length} corners. ${problem}`;
   $("fence-save").disabled = Boolean(problem);
 });
 
@@ -154,6 +155,10 @@ function setDrawing(drawing) {
 $("fence-new").addEventListener("click", () => {
   setDrawing(true);
   editor.start();
+});
+$("fence-edit").addEventListener("click", () => {
+  setDrawing(true);
+  editor.start(state.zone.points);
 });
 $("fence-cancel").addEventListener("click", () => setDrawing(false));
 $("fence-undo").addEventListener("click", () => editor.undo());
