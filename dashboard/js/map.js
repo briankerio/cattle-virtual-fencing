@@ -21,6 +21,8 @@ export function createMap(element) {
   const markers = new Map();
 
   return {
+    leaflet: map,
+
     showCows(cows) {
       const placed = cows.filter(hasPosition);
       const ids = new Set(placed.map((cow) => cow.id));
