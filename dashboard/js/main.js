@@ -1,6 +1,7 @@
 import { bannerText, beep, canAskToNotify, newBreaches, notifyBreach, toggleSound } from "./alerts.js";
 import { renderCows } from "./cow-list.js";
 import { createFenceEditor } from "./fence-editor.js";
+import { fenceProblem } from "./geo.js";
 import { byUrgency, search, summary } from "./herd.js";
 import { createMap } from "./map.js";
 import { firstZone } from "./zones.js";
@@ -126,7 +127,8 @@ $("sound").addEventListener("click", () => {
 $("search").addEventListener("input", render);
 
 const editor = createFenceEditor(map.leaflet, (points) => {
-  $("fence-hint").textContent = `Click the map to add corners in order. ${points.length} added.`;
+  const problem = fenceProblem(points);
+  $("fence-hint").textContent = `Click the map to add corners. ${points.length} added. ${problem}`;
 });
 
 function setDrawing(drawing) {
