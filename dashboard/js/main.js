@@ -4,6 +4,7 @@ import { createFenceEditor } from "./fence-editor.js";
 import { fenceProblem } from "./geo.js";
 import { byUrgency, search, summary } from "./herd.js";
 import { createMap } from "./map.js";
+import { showSettings } from "./settings.js";
 import { firstZone } from "./zones.js";
 
 const $ = (id) => document.getElementById(id);
@@ -92,6 +93,7 @@ function watchDatabase() {
   return [
     watch("cows", showCows),
     watch("zones", showZones),
+    watch("settings", (settings) => showSettings($("settings"), settings)),
   ];
 }
 

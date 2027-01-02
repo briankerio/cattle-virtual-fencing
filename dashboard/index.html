@@ -36,6 +36,14 @@
       <input id="search" type="search" placeholder="Search by name or tag" aria-label="Search cows">
       <ul id="cows" tabindex="-1"></ul>
       <p id="no-cows">No cows yet.</p>
+
+      <form id="settings">
+        <h2>Collar settings</h2>
+        <label>Seconds between beeps
+          <input name="buzzerDelay" type="number" min="1" max="60" step="1" required></label>
+        <label>Near distance in metres
+          <input name="nearDistance" type="number" min="1" max="100" step="any" required></label>
+      </form>
     </section>
     <section class="map-area" aria-label="Map">
       <div id="fence-tools">
