@@ -100,3 +100,5 @@ button.cow-name { padding: 0; background: none; color: inherit; text-align: left
 button.cow-name:hover { text-decoration: underline; }
 
 #banner { margin: 0; padding: 0.75rem 1rem; background: var(--breach); color: #fff; font-weight: 600; }
+
+#search { margin-bottom: 0.75rem; }

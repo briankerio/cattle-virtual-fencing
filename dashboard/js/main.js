@@ -1,6 +1,6 @@
 import { bannerText, beep, canAskToNotify, newBreaches, notifyBreach, toggleSound } from "./alerts.js";
 import { renderCows } from "./cow-list.js";
-import { byUrgency, summary } from "./herd.js";
+import { byUrgency, search, summary } from "./herd.js";
 import { createMap } from "./map.js";
 import { firstZone } from "./zones.js";
 
@@ -38,7 +38,7 @@ const state = { cows: [], zone: { points: [] } };
 const map = createMap($("map"));
 
 function render() {
-  renderCows($("cows"), byUrgency(state.cows), actions);
+  renderCows($("cows"), byUrgency(search(state.cows, $("search").value)), actions);
   $("no-cows").hidden = state.cows.length > 0;
   map.showCows(state.cows);
   $("summary").textContent = summary(state.cows);
@@ -121,3 +121,5 @@ $("sound").addEventListener("click", () => {
   $("sound").textContent = `Sound alerts: ${on ? "on" : "off"}`;
   $("sound").setAttribute("aria-pressed", on);
 });
+
+$("search").addEventListener("input", render);
