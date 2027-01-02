@@ -192,8 +192,8 @@ Versions known to compile together:
 ### GPS → ESP32
 
 ```text
-GPS TX  → ESP32 GPIO16
-GPS RX  → ESP32 GPIO17
+GPS TX  → ESP32 GPIO26
+GPS RX  → ESP32 GPIO27
 GPS GND → ESP32 GND
 GPS VCC → Appropriate GPS supply
 ```
@@ -201,14 +201,14 @@ GPS VCC → Appropriate GPS supply
 ### Buzzer → ESP32
 
 ```text
-ESP32 GPIO23 → Buzzer +
+ESP32 GPIO25 → Buzzer +
 Buzzer -     → GND
 ```
 
 ### Vibration Motor → 2N2222
 
 ```text
-ESP32 GPIO22
+ESP32 GPIO32
      │
     1kΩ
      │
