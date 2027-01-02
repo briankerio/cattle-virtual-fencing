@@ -167,3 +167,10 @@ $("fence-save").addEventListener("click", async () => {
   const path = `zones/${state.zone.key ?? "zone1"}/path`;
   if (await attempt(() => backend.set(path, editor.points), "Fence saved.")) setDrawing(false);
 });
+$("fence-delete").addEventListener("click", () => {
+  if (!state.zone.key) {
+    showMessage("There is no fence to delete.");
+  } else if (confirm("Delete the fence? Collars will stop giving alerts.")) {
+    attempt(() => backend.remove(`zones/${state.zone.key}`), "Fence deleted.");
+  }
+});
