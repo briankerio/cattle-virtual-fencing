@@ -24,4 +24,5 @@ __pycache__/
 .env
 .env.*
 secrets.h
+dashboard/config.js
 secrets/
