@@ -4,7 +4,7 @@ import { createFenceEditor } from "./fence-editor.js";
 import { fenceProblem } from "./geo.js";
 import { byUrgency, search, summary } from "./herd.js";
 import { createMap } from "./map.js";
-import { showSettings } from "./settings.js";
+import { showSettings, toStored } from "./settings.js";
 import { firstZone } from "./zones.js";
 
 const $ = (id) => document.getElementById(id);
@@ -175,4 +175,11 @@ $("fence-delete").addEventListener("click", () => {
   } else if (confirm("Delete the fence? Collars will stop giving alerts.")) {
     attempt(() => backend.remove(`zones/${state.zone.key}`), "Fence deleted.");
   }
+});
+
+$("settings").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const { buzzerDelay, nearDistance } = event.target.elements;
+  const values = toStored(buzzerDelay.valueAsNumber, nearDistance.valueAsNumber);
+  attempt(() => backend.update("settings", values), "Settings saved.");
 });

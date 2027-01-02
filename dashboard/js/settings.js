@@ -16,3 +16,7 @@ export function showSettings(form, settings) {
   form.elements.buzzerDelay.value = buzzerDelay;
   form.elements.nearDistance.value = nearDistance;
 }
+
+export function toStored(buzzerDelay, nearDistance) {
+  return { buzzerDelay: `${buzzerDelay} s`, nearDistance };
+}
