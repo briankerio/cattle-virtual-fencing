@@ -1,10 +1,11 @@
 import { el } from "./dom.js";
-import { timeAgo } from "./format.js";
-import { STATUS_LABELS } from "./status.js";
+import { isOffline, timeAgo } from "./format.js";
+import { shownStatus, STATUS_LABELS } from "./status.js";
 
 function details(cow) {
   return [
     cow.tag,
+    isOffline(cow) && `Last status: ${STATUS_LABELS[cow.status] ?? "unknown"}`,
     cow.activity,
     Number.isFinite(cow.speed) && `${cow.speed.toFixed(1)} km/h`,
     `Seen ${timeAgo(cow.lastSeen)}`,
@@ -15,7 +16,7 @@ function cowItem(cow) {
   const item = el("li", "cow");
   const head = el("div", "cow-head");
   head.append(el("span", "cow-name", cow.name ?? cow.id));
-  const status = cow.status;
+  const status = shownStatus(cow);
   head.append(el("span", `badge ${status}`, STATUS_LABELS[status] ?? "Unknown"));
   item.append(head);
   item.append(el("p", "details", details(cow)));
