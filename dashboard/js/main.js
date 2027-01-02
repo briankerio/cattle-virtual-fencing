@@ -1,4 +1,4 @@
-import { bannerText, canAskToNotify, newBreaches, notifyBreach } from "./alerts.js";
+import { bannerText, beep, canAskToNotify, newBreaches, notifyBreach, toggleSound } from "./alerts.js";
 import { renderCows } from "./cow-list.js";
 import { summary } from "./herd.js";
 import { createMap } from "./map.js";
@@ -60,6 +60,7 @@ function showCows(records) {
   const cows = Object.entries(records ?? {}).map(([id, cow]) => ({ ...cow, id }));
   const alerts = newBreaches(state.cows, cows);
   notifyBreach(alerts);
+  if (alerts.length) beep(3);
   state.cows = cows;
   render();
 }
@@ -113,4 +114,10 @@ $("notify").hidden = !canAskToNotify();
 $("notify").addEventListener("click", async () => {
   await Notification.requestPermission();
   $("notify").hidden = !canAskToNotify();
+});
+
+$("sound").addEventListener("click", () => {
+  const on = toggleSound();
+  $("sound").textContent = `Sound alerts: ${on ? "on" : "off"}`;
+  $("sound").setAttribute("aria-pressed", on);
 });
