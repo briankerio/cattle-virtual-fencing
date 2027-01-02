@@ -209,6 +209,12 @@ $("cow-dialog").addEventListener("submit", (event) => {
   attempt(() => backend.update(`cows/${dataset.id}`, values), "Cow saved.");
 });
 $("cow-cancel").addEventListener("click", () => $("cow-dialog").close());
+$("cow-delete").addEventListener("click", () => {
+  const { id } = $("cow-dialog").querySelector("form").dataset;
+  if (!confirm("Delete this record? Switch the collar off first, or it will create the record again.")) return;
+  $("cow-dialog").close();
+  attempt(() => backend.remove(`cows/${id}`), "Record deleted.");
+});
 
 $("export").addEventListener("click", () => {
   download(toCsv(state.cows), `cows-${new Date().toISOString().slice(0, 10)}.csv`);
