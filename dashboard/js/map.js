@@ -1,4 +1,6 @@
 /* global L */
+import { shownStatus, STATUS_COLOURS } from "./status.js";
+
 // New records start at 0, 0 until the collar gets its first GPS fix
 export function hasPosition(cow) {
   return Number.isFinite(cow.latitude) && Number.isFinite(cow.longitude) &&
@@ -32,6 +34,7 @@ export function createMap(element) {
           markers.set(cow.id, marker.addTo(map));
         }
         markers.get(cow.id).setLatLng(position);
+        markers.get(cow.id).setStyle({ fillColor: STATUS_COLOURS[shownStatus(cow)] ?? STATUS_COLOURS.offline });
       }
     },
   };
