@@ -11,6 +11,17 @@
   --offline: #5f6368;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141a15;
+    --panel: #1f2821;
+    --text: #e8eee8;
+    --muted: #a9b6ab;
+    --line: #38443a;
+    --accent: #3d8049;
+  }
+}
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -115,3 +126,6 @@ dialog::backdrop { background: rgb(0 0 0 / 50%); }
 .cow-edit { padding: 0 0.5rem; background: none; color: var(--muted); text-decoration: underline; }
 
 #connection { color: var(--breach); font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  #connection { color: #ff8a80; }
+}
