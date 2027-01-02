@@ -87,3 +87,5 @@ input {
 .badge.safe { background: var(--safe); }
 .badge.near { background: var(--near); }
 .badge.breach { background: var(--breach); }
+
+.details { margin: 0; color: var(--muted); font-size: 0.9rem; }
