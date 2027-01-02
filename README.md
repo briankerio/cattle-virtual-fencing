@@ -59,6 +59,7 @@ The system detects the cow's position using GPS and compares it with the predefi
 | [virtual_fencing.ino](virtual_fencing.ino) | ESP32 firmware |
 | [secrets.example.h](secrets.example.h) | Template for WiFi and Firebase credentials |
 | [BillOfMaterials.xlsx](BillOfMaterials.xlsx) | Parts list |
+| [dashboard/](dashboard/) | Web dashboard |
 | [hardware/](hardware/) | Wiring diagram and connection notes |
 | [docs/](docs/) | Setup, usage and firmware guides |
 | [tools/](tools/) | Scripts that build fence data and check the documentation links |
@@ -90,7 +91,7 @@ The system detects the cow's position using GPS and compares it with the predefi
                    ▼
           ┌──────────────────┐
           │  Web Dashboard   │
-          │   Google Maps    │
+          │  OpenStreetMap   │
           └──────────────────┘
 
 ESP32
@@ -181,7 +182,7 @@ Versions known to compile together:
 * CSS
 * JavaScript
 * Firebase Realtime Database
-* Google Maps JavaScript API
+* [Leaflet](https://leafletjs.com) with OpenStreetMap
 
 ## Basic Hardware Connections
 
@@ -290,7 +291,7 @@ Firebase
  ↓
 Web Dashboard
  ↓
-Google Maps
+OpenStreetMap
 ```
 
 ## Setup
@@ -316,13 +317,13 @@ To build without Arduino IDE, see [Building from the Command Line](docs/command-
 
 ### Web Application
 
-> **Note:** The dashboard source is not included in this repository yet.
+The [dashboard](dashboard/) has a demo that needs no Firebase project:
 
-To set up a dashboard for this firmware:
+```sh
+python -m http.server 8000 --directory dashboard
+```
 
-1. Connect it to the same Firebase Realtime Database as the collar.
-2. Enable the Google Maps JavaScript API and configure your API key.
-3. Verify that the cow location is displayed on the map.
+Open <http://localhost:8000/?demo>. To connect it to your collar, follow [Dashboard](docs/dashboard.md).
 
 See [Firebase Data Structure](docs/firebase-data.md) for the database paths and fields, and [Planning a Fence](docs/planning-a-fence.md) for choosing the points.
 
