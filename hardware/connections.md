@@ -2,6 +2,8 @@
 
 ![Wiring diagram](connection.png)
 
+> **Note:** The diagram was drawn for an earlier version. Use the pins in the tables below, which match the firmware.
+
 > **Note:** The diagram includes a SIM800L GSM module. The current firmware sends data over WiFi and does not use it, so it can be left out.
 
 ## Components
@@ -19,8 +21,8 @@
 
 | GPS Pin | ESP32 |
 |---|---|
-| TX | GPIO16 |
-| RX | GPIO17 |
+| TX | GPIO26 |
+| RX | GPIO27 |
 | GND | GND |
 | VCC | Appropriate GPS supply |
 
@@ -28,13 +30,13 @@
 
 | Buzzer | ESP32 |
 |---|---|
-| Positive | GPIO23 |
+| Positive | GPIO25 |
 | Negative | GND |
 
 ## Vibration Motor → 2N2222
 
 ```text
-ESP32 GPIO22
+ESP32 GPIO32
      |
     1kΩ
      |
