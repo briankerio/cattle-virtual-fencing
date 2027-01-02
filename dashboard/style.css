@@ -136,3 +136,7 @@ dialog::backdrop { background: rgb(0 0 0 / 50%); }
   #map { flex: none; height: 50vh; min-height: 16rem; }
   button:not(.cow-name, .cow-edit) { min-height: 2.75rem; }
 }
+
+:focus-visible { outline: 3px solid #1e88e5; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; padding: 0.5rem 1rem; background: var(--panel); color: inherit; }
+.skip:focus { left: 0; z-index: 1; }
