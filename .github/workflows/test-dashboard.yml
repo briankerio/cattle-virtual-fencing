@@ -1,0 +1,22 @@
+name: Test dashboard
+
+on:
+  push:
+    branches: [master]
+    paths: ["dashboard/**", ".github/workflows/test-dashboard.yml"]
+  pull_request:
+    paths: ["dashboard/**", ".github/workflows/test-dashboard.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
