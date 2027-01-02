@@ -1,4 +1,5 @@
 /* global L */
+import { el } from "./dom.js";
 import { shownStatus, STATUS_COLOURS } from "./status.js";
 
 // New records start at 0, 0 until the collar gets its first GPS fix
@@ -31,10 +32,12 @@ export function createMap(element) {
         const position = [cow.latitude, cow.longitude];
         if (!markers.has(cow.id)) {
           const marker = L.circleMarker(position, { radius: 9, color: "#fff", weight: 2, fillOpacity: 1 });
+          marker.bindTooltip("", { permanent: true, direction: "top", offset: [0, -8] });
           markers.set(cow.id, marker.addTo(map));
         }
         markers.get(cow.id).setLatLng(position);
         markers.get(cow.id).setStyle({ fillColor: STATUS_COLOURS[shownStatus(cow)] ?? STATUS_COLOURS.offline });
+        markers.get(cow.id).setTooltipContent(el("span", "", cow.name ?? cow.id));
       }
     },
   };
