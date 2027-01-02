@@ -27,6 +27,7 @@ try {
 backend.onUser((user) => {
   $("sign-in").hidden = Boolean(user);
   $("app").hidden = !user;
+  $("sign-out").hidden = !user;
 });
 
 $("sign-in").addEventListener("submit", async (event) => {
@@ -40,3 +41,5 @@ $("sign-in").addEventListener("submit", async (event) => {
     showMessage(`Sign-in failed (${error.code ?? error.message}). Check the email and password.`);
   }
 });
+
+$("sign-out").addEventListener("click", () => backend.signOut());
