@@ -8,6 +8,9 @@ function details(cow) {
     isOffline(cow) && `Last status: ${STATUS_LABELS[cow.status] ?? "unknown"}`,
     cow.activity,
     Number.isFinite(cow.speed) && `${cow.speed.toFixed(1)} km/h`,
+    Number.isFinite(cow.battery) && `Battery ${cow.battery}%`,
+    cow.signal && `WiFi ${cow.signal.toLowerCase()}`,
+    Number.isFinite(cow.satellites) && `${cow.satellites} satellites`,
     `Seen ${timeAgo(cow.lastSeen)}`,
   ].filter(Boolean).join(" · ");
 }
