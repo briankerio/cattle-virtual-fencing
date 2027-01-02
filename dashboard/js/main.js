@@ -23,3 +23,20 @@ try {
   showMessage(error.message);
   throw error;
 }
+
+backend.onUser((user) => {
+  $("sign-in").hidden = Boolean(user);
+  $("app").hidden = !user;
+});
+
+$("sign-in").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.target;
+  showMessage("");
+  try {
+    await backend.signIn(form.elements.email.value, form.elements.password.value);
+    form.reset();
+  } catch (error) {
+    showMessage(`Sign-in failed (${error.code ?? error.message}). Check the email and password.`);
+  }
+});
