@@ -109,3 +109,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .corner { border: 2px solid #fff; border-radius: 50%; background: #1565c0; }
 
 #settings { margin-top: 1.5rem; }
+
+dialog { width: min(24rem, 100% - 2rem); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / 50%); }
+.cow-edit { padding: 0 0.5rem; background: none; color: var(--muted); text-decoration: underline; }
