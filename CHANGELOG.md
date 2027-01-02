@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+* Web dashboard with a live map, breach warnings, fence drawing, collar settings and a demo mode
+
+### Fixed
+
+* The wiring instructions list the same pins as the firmware
+
 ## 1.3.0
 
 ### Added
