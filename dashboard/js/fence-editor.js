@@ -35,5 +35,8 @@ export function createFenceEditor(map, onChange) {
       map.off("click", addPoint);
       layer.remove();
     },
+    get points() {
+      return points;
+    },
   };
 }
