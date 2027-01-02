@@ -1,4 +1,4 @@
-import { bannerText } from "./alerts.js";
+import { bannerText, canAskToNotify, newBreaches, notifyBreach } from "./alerts.js";
 import { renderCows } from "./cow-list.js";
 import { summary } from "./herd.js";
 import { createMap } from "./map.js";
@@ -57,7 +57,10 @@ const actions = {
 setInterval(render, 10000);
 
 function showCows(records) {
-  state.cows = Object.entries(records ?? {}).map(([id, cow]) => ({ ...cow, id }));
+  const cows = Object.entries(records ?? {}).map(([id, cow]) => ({ ...cow, id }));
+  const alerts = newBreaches(state.cows, cows);
+  notifyBreach(alerts);
+  state.cows = cows;
   render();
 }
 
@@ -105,3 +108,9 @@ $("sign-in").addEventListener("submit", async (event) => {
 });
 
 $("sign-out").addEventListener("click", () => backend.signOut());
+
+$("notify").hidden = !canAskToNotify();
+$("notify").addEventListener("click", async () => {
+  await Notification.requestPermission();
+  $("notify").hidden = !canAskToNotify();
+});
