@@ -1,5 +1,6 @@
 import { bannerText, beep, canAskToNotify, newBreaches, notifyBreach, toggleSound } from "./alerts.js";
 import { renderCows } from "./cow-list.js";
+import { download, toCsv } from "./csv.js";
 import { createFenceEditor } from "./fence-editor.js";
 import { fenceProblem } from "./geo.js";
 import { byUrgency, search, summary } from "./herd.js";
@@ -208,3 +209,7 @@ $("cow-dialog").addEventListener("submit", (event) => {
   attempt(() => backend.update(`cows/${dataset.id}`, values), "Cow saved.");
 });
 $("cow-cancel").addEventListener("click", () => $("cow-dialog").close());
+
+$("export").addEventListener("click", () => {
+  download(toCsv(state.cows), `cows-${new Date().toISOString().slice(0, 10)}.csv`);
+});
