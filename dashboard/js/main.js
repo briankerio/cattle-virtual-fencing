@@ -52,8 +52,10 @@ function showCows(records) {
 }
 
 function showZones(zones) {
+  const first = !state.zone.points.length;
   state.zone = firstZone(zones);
   map.showFence(state.zone.points);
+  if (first) map.fitFence();
 }
 
 function watchDatabase() {
