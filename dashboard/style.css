@@ -102,3 +102,6 @@ button.cow-name:hover { text-decoration: underline; }
 #banner { margin: 0; padding: 0.75rem 1rem; background: var(--breach); color: #fff; font-weight: 600; }
 
 #search { margin-bottom: 0.75rem; }
+
+#fence-tools, #fence-drawing { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+#fence-hint { margin: 0 auto 0 0; }
