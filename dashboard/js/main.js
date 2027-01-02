@@ -100,7 +100,8 @@ function showZones(zones) {
 }
 
 function watchDatabase() {
-  const watch = (path, show) => backend.watch(path, show);
+  const watch = (path, show) => backend.watch(path, show, (error) =>
+    showMessage(`Could not read ${path}: ${error.message}. Check the database rules.`));
   return [
     watch("cows", showCows),
     watch("zones", showZones),
