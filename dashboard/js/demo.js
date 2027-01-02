@@ -20,6 +20,7 @@ function demoData() {
       cow002: { name: "Daisy", tag: "#002", battery: 62, signal: "Medium", satellites: 7 },
       cow003: { name: "Molly", tag: "#003", battery: 40, signal: "Weak", satellites: 6 },
     },
+    ".info": { connected: true },
   };
 }
 

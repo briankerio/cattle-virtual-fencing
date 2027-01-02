@@ -105,6 +105,7 @@ function watchDatabase() {
     watch("cows", showCows),
     watch("zones", showZones),
     watch("settings", (settings) => showSettings($("settings"), settings)),
+    watch(".info/connected", (connected) => { $("connection").hidden = connected; }),
   ];
 }
 
@@ -121,6 +122,7 @@ backend.onUser((user) => {
   } else {
     state.cows = [];
     state.trails.clear();
+    $("connection").hidden = true;
     render();
   }
 });
