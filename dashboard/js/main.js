@@ -36,6 +36,19 @@ try {
   throw error;
 }
 
+// Runs a change to the database and reports how it went
+async function attempt(change, done) {
+  showMessage("Saving…");
+  try {
+    await change();
+    showMessage(done);
+    return true;
+  } catch (error) {
+    showMessage(`Not saved: ${error.message}`);
+    return false;
+  }
+}
+
 const state = { cows: [], zone: { points: [] } };
 const map = createMap($("map"));
 
@@ -129,6 +142,7 @@ $("search").addEventListener("input", render);
 const editor = createFenceEditor(map.leaflet, (points) => {
   const problem = fenceProblem(points);
   $("fence-hint").textContent = `Click the map to add corners. ${points.length} added. ${problem}`;
+  $("fence-save").disabled = Boolean(problem);
 });
 
 function setDrawing(drawing) {
@@ -143,3 +157,8 @@ $("fence-new").addEventListener("click", () => {
 });
 $("fence-cancel").addEventListener("click", () => setDrawing(false));
 $("fence-undo").addEventListener("click", () => editor.undo());
+$("fence-save").addEventListener("click", async () => {
+  if (!confirm("Replace the fence? Collars start using the new one in about a minute.")) return;
+  const path = `zones/${state.zone.key ?? "zone1"}/path`;
+  if (await attempt(() => backend.set(path, editor.points), "Fence saved.")) setDrawing(false);
+});
