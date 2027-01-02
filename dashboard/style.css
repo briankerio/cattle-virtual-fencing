@@ -5,6 +5,9 @@
   --muted: #56635a;
   --line: #d5ddd3;
   --accent: #2f6b3a;
+  --safe: #2e7d32;
+  --near: #a15c00;
+  --breach: #c62828;
 }
 
 * { box-sizing: border-box; }
@@ -79,3 +82,8 @@ input {
 .cow { padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .cow-head { display: flex; align-items: center; gap: 0.5rem; }
 .cow-name { margin-right: auto; font-weight: 600; }
+
+.badge { padding: 0 0.5rem; border-radius: 99px; color: #fff; font-size: 0.85rem; }
+.badge.safe { background: var(--safe); }
+.badge.near { background: var(--near); }
+.badge.breach { background: var(--breach); }
