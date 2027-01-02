@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { summary } from "../js/herd.js";
+import { byUrgency, summary } from "../js/herd.js";
 
 const lastSeen = Date.now();
 const COWS = [
@@ -13,4 +13,8 @@ const COWS = [
 test("the summary counts each status", () => {
   assert.equal(summary(COWS), "2 inside, 1 near fence, 1 offline");
   assert.equal(summary([]), "");
+});
+
+test("an offline cow that was outside still comes first", () => {
+  assert.deepEqual(byUrgency(COWS).map((cow) => cow.name), ["Molly", "Daisy", "Annie", "Bella"]);
 });

@@ -11,3 +11,15 @@ export function summary(cows) {
     .map((status) => `${counts[status]} ${STATUS_LABELS[status].toLowerCase()}`)
     .join(", ");
 }
+
+const URGENCY = ["breach", "near", "offline"];
+
+// Cows outside the fence first, then by name
+export function byUrgency(cows) {
+  const rank = (cow) => {
+    const index = URGENCY.indexOf(cow.status === "breach" ? "breach" : shownStatus(cow));
+    return index === -1 ? URGENCY.length : index;
+  };
+  const name = (cow) => String(cow.name ?? cow.id);
+  return [...cows].sort((a, b) => rank(a) - rank(b) || name(a).localeCompare(name(b)));
+}
