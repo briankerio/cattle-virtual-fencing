@@ -1,4 +1,5 @@
 import { renderCows } from "./cow-list.js";
+import { summary } from "./herd.js";
 import { createMap } from "./map.js";
 import { firstZone } from "./zones.js";
 
@@ -39,6 +40,7 @@ function render() {
   renderCows($("cows"), state.cows, actions);
   $("no-cows").hidden = state.cows.length > 0;
   map.showCows(state.cows);
+  $("summary").textContent = summary(state.cows);
 }
 
 const actions = {
