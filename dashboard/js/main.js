@@ -10,6 +10,10 @@ function showMessage(text) {
 }
 
 async function openBackend() {
+  if (new URLSearchParams(location.search).has("demo")) {
+    const { demoBackend } = await import("./demo.js");
+    return demoBackend();
+  }
   let config;
   try {
     config = (await import("../config.js")).firebaseConfig;
