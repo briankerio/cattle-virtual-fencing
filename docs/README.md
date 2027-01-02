@@ -12,6 +12,7 @@
 ## Using the collar
 
 * [Field Test Checklist](field-test.md)
+* [Dashboard](dashboard.md)
 * [Alerts](alerts.md)
 * [Maintenance Checklist](maintenance.md)
 * [Battery Safety](battery-safety.md)
