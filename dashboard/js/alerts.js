@@ -29,3 +29,30 @@ export function notifyBreach(cows) {
     }
   }
 }
+
+let audio = null;
+
+export function toggleSound() {
+  if (audio) {
+    audio.close();
+    audio = null;
+  } else {
+    // Browsers allow sound only after a click, so this starts here
+    audio = new AudioContext();
+    beep();
+  }
+  return Boolean(audio);
+}
+
+export function beep(times = 1) {
+  if (!audio) return;
+  for (let i = 0; i < times; i++) {
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    volume.gain.value = 0.2;
+    tone.frequency.value = 880;
+    tone.connect(volume).connect(audio.destination);
+    tone.start(audio.currentTime + i * 0.4);
+    tone.stop(audio.currentTime + i * 0.4 + 0.2);
+  }
+}
