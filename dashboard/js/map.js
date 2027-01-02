@@ -67,5 +67,11 @@ export function createMap(element) {
         L.polyline(path, { color: "#5f6368", weight: 2, dashArray: "4", interactive: false }).addTo(trails);
       }
     },
+
+    fitAll() {
+      const bounds = L.latLngBounds([...markers.values()].map((marker) => marker.getLatLng()));
+      if (fence.getBounds().isValid()) bounds.extend(fence.getBounds());
+      if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 17 });
+    },
   };
 }
