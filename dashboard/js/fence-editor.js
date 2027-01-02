@@ -27,6 +27,10 @@ export function createFenceEditor(map, onChange) {
       map.on("click", addPoint);
       draw();
     },
+    undo() {
+      points.pop();
+      draw();
+    },
     stop() {
       map.off("click", addPoint);
       layer.remove();

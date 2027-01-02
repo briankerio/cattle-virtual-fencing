@@ -140,3 +140,4 @@ $("fence-new").addEventListener("click", () => {
   editor.start();
 });
 $("fence-cancel").addEventListener("click", () => setDrawing(false));
+$("fence-undo").addEventListener("click", () => editor.undo());
