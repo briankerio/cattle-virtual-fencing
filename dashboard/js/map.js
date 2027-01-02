@@ -1,4 +1,10 @@
 /* global L */
+// New records start at 0, 0 until the collar gets its first GPS fix
+export function hasPosition(cow) {
+  return Number.isFinite(cow.latitude) && Number.isFinite(cow.longitude) &&
+    (cow.latitude !== 0 || cow.longitude !== 0);
+}
+
 export function createMap(element) {
   const map = L.map(element).setView([0, 20], 3);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -7,6 +13,26 @@ export function createMap(element) {
   }).addTo(map);
   // Leaflet must be told when its container changes size
   new ResizeObserver(() => map.invalidateSize()).observe(element);
+  const markers = new Map();
 
-  return {};
+  return {
+    showCows(cows) {
+      const placed = cows.filter(hasPosition);
+      const ids = new Set(placed.map((cow) => cow.id));
+      for (const [id, marker] of markers) {
+        if (!ids.has(id)) {
+          marker.remove();
+          markers.delete(id);
+        }
+      }
+      for (const cow of placed) {
+        const position = [cow.latitude, cow.longitude];
+        if (!markers.has(cow.id)) {
+          const marker = L.circleMarker(position, { radius: 9, color: "#fff", weight: 2, fillOpacity: 1 });
+          markers.set(cow.id, marker.addTo(map));
+        }
+        markers.get(cow.id).setLatLng(position);
+      }
+    },
+  };
 }

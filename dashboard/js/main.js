@@ -33,6 +33,7 @@ const map = createMap($("map"));
 function render() {
   renderCows($("cows"), state.cows);
   $("no-cows").hidden = state.cows.length > 0;
+  map.showCows(state.cows);
 }
 
 // Keeps the "seen" times up to date when no data arrives
