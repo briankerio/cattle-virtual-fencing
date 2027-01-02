@@ -74,3 +74,8 @@ input {
 }
 
 #sign-in { width: min(24rem, 100% - 2rem); margin: 2rem auto; }
+
+#cows { margin: 0; padding: 0; list-style: none; }
+.cow { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.cow-head { display: flex; align-items: center; gap: 0.5rem; }
+.cow-name { margin-right: auto; font-weight: 600; }

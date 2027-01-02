@@ -1,3 +1,5 @@
+import { renderCows } from "./cow-list.js";
+
 const $ = (id) => document.getElementById(id);
 
 function showMessage(text) {
@@ -24,10 +26,39 @@ try {
   throw error;
 }
 
+const state = { cows: [] };
+
+function render() {
+  renderCows($("cows"), state.cows);
+  $("no-cows").hidden = state.cows.length > 0;
+}
+
+function showCows(records) {
+  state.cows = Object.entries(records ?? {}).map(([id, cow]) => ({ ...cow, id }));
+  render();
+}
+
+function watchDatabase() {
+  const watch = (path, show) => backend.watch(path, show);
+  return [
+    watch("cows", showCows),
+  ];
+}
+
+let stopWatching = [];
+
 backend.onUser((user) => {
   $("sign-in").hidden = Boolean(user);
   $("app").hidden = !user;
   $("sign-out").hidden = !user;
+  stopWatching.forEach((stop) => stop());
+  stopWatching = [];
+  if (user) {
+    stopWatching = watchDatabase();
+  } else {
+    state.cows = [];
+    render();
+  }
 });
 
 $("sign-in").addEventListener("submit", async (event) => {
