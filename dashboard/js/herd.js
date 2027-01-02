@@ -23,3 +23,9 @@ export function byUrgency(cows) {
   const name = (cow) => String(cow.name ?? cow.id);
   return [...cows].sort((a, b) => rank(a) - rank(b) || name(a).localeCompare(name(b)));
 }
+
+export function search(cows, text) {
+  const wanted = text.trim().toLowerCase();
+  return cows.filter((cow) =>
+    [cow.id, cow.name, cow.tag].some((value) => String(value ?? "").toLowerCase().includes(wanted)));
+}
