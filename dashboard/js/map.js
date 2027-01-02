@@ -16,6 +16,8 @@ export function createMap(element) {
   }).addTo(map);
   // Leaflet must be told when its container changes size
   new ResizeObserver(() => map.invalidateSize()).observe(element);
+
+  const fence = L.polygon([], { color: "#1565c0", fillOpacity: 0.08, interactive: false }).addTo(map);
   const markers = new Map();
 
   return {
@@ -46,6 +48,10 @@ export function createMap(element) {
       const marker = markers.get(id);
       if (marker) map.setView(marker.getLatLng(), Math.max(map.getZoom(), 17));
       return Boolean(marker);
+    },
+
+    showFence(points) {
+      fence.setLatLngs(points);
     },
   };
 }
