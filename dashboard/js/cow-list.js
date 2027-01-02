@@ -26,6 +26,12 @@ function cowItem(cow, actions) {
   head.append(name);
   const status = shownStatus(cow);
   head.append(el("span", `badge ${status}`, STATUS_LABELS[status] ?? "Unknown"));
+  const edit = el("button", "cow-edit", "Edit");
+  edit.type = "button";
+  edit.dataset.key = `edit-${cow.id}`;
+  edit.setAttribute("aria-label", `Edit ${cow.name ?? cow.id}`);
+  edit.addEventListener("click", () => actions.edit(cow.id));
+  head.append(edit);
   item.append(head);
   item.append(el("p", "details", details(cow)));
   return item;

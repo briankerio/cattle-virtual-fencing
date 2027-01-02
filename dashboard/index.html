@@ -61,5 +61,15 @@
       <div id="map"></div>
     </section>
   </main>
+
+  <dialog id="cow-dialog" aria-labelledby="cow-dialog-title">
+    <form>
+      <h2 id="cow-dialog-title">Edit cow</h2>
+      <label>Name <input name="name" maxlength="40" required></label>
+      <label>Tag <input name="tag" maxlength="20"></label>
+      <button>Save</button>
+      <button id="cow-cancel" type="button">Cancel</button>
+    </form>
+  </dialog>
 </body>
 </html>

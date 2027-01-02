@@ -67,6 +67,14 @@ const actions = {
   show(id) {
     if (!map.focusCow(id)) showMessage("This cow has no GPS position yet.");
   },
+  edit(id) {
+    const cow = state.cows.find((entry) => entry.id === id);
+    const form = $("cow-dialog").querySelector("form");
+    form.dataset.id = id;
+    form.elements.name.value = cow.name ?? "";
+    form.elements.tag.value = cow.tag ?? "";
+    $("cow-dialog").showModal();
+  },
 };
 
 // Keeps the "seen" times up to date when no data arrives
@@ -183,3 +191,12 @@ $("settings").addEventListener("submit", (event) => {
   const values = toStored(buzzerDelay.valueAsNumber, nearDistance.valueAsNumber);
   attempt(() => backend.update("settings", values), "Settings saved.");
 });
+
+$("cow-dialog").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const { dataset, elements } = event.target;
+  const values = { name: elements.name.value.trim(), tag: elements.tag.value.trim() };
+  $("cow-dialog").close();
+  attempt(() => backend.update(`cows/${dataset.id}`, values), "Cow saved.");
+});
+$("cow-cancel").addEventListener("click", () => $("cow-dialog").close());
